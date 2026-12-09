@@ -13,7 +13,6 @@
       --primary: #1e3a8a;
       --primary-light: #eff6ff;
       --accent: #16a34a;
-      --donate-btn: #ea580c;
       --border: #e2e8f0;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
@@ -47,20 +46,6 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .header-donate {
-      background: var(--donate-btn);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .header-donate:hover { opacity: 0.92; }
     .header-wa {
       background: var(--accent);
       color: #fff;
@@ -211,6 +196,7 @@
       background: var(--primary-light);
       color: var(--primary);
     }
+    .badge.landscape { background: #fef3c7; color: #92400e; }
     .frame-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
     .frame-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
     .card-actions {
@@ -231,69 +217,6 @@
       font-size: 0.9rem;
     }
     .share-btn:hover { opacity: 0.92; }
-
-    /* Donate Us Modal */
-    .donate-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 110;
-    }
-    .donate-box {
-      background: var(--surface);
-      border-radius: 16px;
-      max-width: 460px;
-      width: 100%;
-      padding: 26px 24px;
-      position: relative;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
-      text-align: center;
-    }
-    .donate-close {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      color: var(--muted);
-      cursor: pointer;
-      line-height: 1;
-    }
-    .donate-box h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 4px; }
-    .donate-box .donate-byline { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-    .donate-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
-    .donate-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .donate-amt {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 8px;
-      border-radius: 10px;
-      border: 2px solid #fed7aa;
-      background: #fff7ed;
-      color: #c2410c;
-      font-weight: 800;
-      font-size: 1.05rem;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .donate-amt:hover {
-      background: var(--donate-btn);
-      border-color: var(--donate-btn);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-    .donate-note { font-size: 0.78rem; color: var(--muted); }
 
     /* Lightbox */
     .lightbox {
@@ -325,16 +248,6 @@
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
-    .footer-donate-link {
-      color: var(--donate-btn);
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-size: 0.85rem;
-      margin-left: 8px;
-    }
   </style>
 </head>
 <body>
@@ -346,7 +259,6 @@
         <p>By UTTAM K J CSC CENTRE • Custom A4 Photo Frames &amp; Instant Printing</p>
       </div>
       <div class="header-actions">
-        <button type="button" class="header-donate" onclick="openDonateModal()">Donate Us</button>
         <a class="header-wa" id="topShareBtn" href="#" target="_blank">Share on WhatsApp</a>
       </div>
     </div>
@@ -373,18 +285,6 @@
     </section>
   </main>
 
-  <!-- DONATE US MODAL -->
-  <div id="donateModal" class="donate-modal hidden" onclick="closeDonateOnBackdrop(event)">
-    <div class="donate-box">
-      <button type="button" class="donate-close" onclick="closeDonateModal()">&times;</button>
-      <h3>Support KJ Photo Studio</h3>
-      <div class="donate-byline">By UTTAM K J CSC CENTRE</div>
-      <p>Select an amount below to contribute securely via Cashfree.</p>
-      <div class="donate-grid" id="donateGrid"></div>
-      <div class="donate-note">Secured by Cashfree Payments • UPI, Cards &amp; Net Banking</div>
-    </div>
-  </div>
-
   <!-- ZOOM POPUP -->
   <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
     <span class="lightbox-close">&times;</span>
@@ -393,21 +293,10 @@
 
   <footer>
     KJ Photo Studio (By UTTAM K J CSC CENTRE) • Custom A4 Photo Frames
-    <button type="button" class="footer-donate-link" onclick="openDonateModal()">Donate Us</button>
   </footer>
 
   <script>
-    // 1. CASHFREE DONATION LINKS (Replace each URL with your exact Cashfree Payment Link for that amount)
-    const donationTiers = [
-      { amount: 100,  label: "₹100",  link: "https://payments.cashfree.com/forms/kjphotostudio-100" },
-      { amount: 200,  label: "₹200",  link: "https://payments.cashfree.com/forms/kjphotostudio-200" },
-      { amount: 300,  label: "₹300",  link: "https://payments.cashfree.com/forms/kjphotostudio-300" },
-      { amount: 500,  label: "₹500",  link: "https://payments.cashfree.com/forms/kjphotostudio-500" },
-      { amount: 1000, label: "₹1000", link: "https://payments.cashfree.com/forms/kjphotostudio-1000" },
-      { amount: 2000, label: "₹2000", link: "https://payments.cashfree.com/forms/kjphotostudio-2000" }
-    ];
-
-    // 2. YOUR 6 CATEGORIES (Save your 6 cover images in the "images/" folder with these exact filenames)
+    // 1. YOUR 6 CATEGORIES (Copied from PG STUDIO — Save your 6 cover images in the "images/" folder with these exact filenames)
     const categories = [
       {
         id: "birthday",
@@ -447,55 +336,55 @@
       }
     ];
 
-    // 3. YOUR FRAME TEMPLATES (6 per category)
+    // 2. YOUR FRAME TEMPLATES (Copied from PG STUDIO — 6 per category, 36 total)
     const frames = [
       // Birthday Photo Frame (6)
-      { code: "BD-01", category: "birthday", title: "Festive Birthday Design 1", image: "images/BD-01.png" },
-      { code: "BD-02", category: "birthday", title: "Party Memories Design 2", image: "images/BD-02.png" },
-      { code: "BD-03", category: "birthday", title: "Golden Celebration Frame", image: "images/BD-03.png" },
-      { code: "BD-04", category: "birthday", title: "Sweet Cake & Balloons Collage", image: "images/BD-04.png" },
-      { code: "BD-05", category: "birthday", title: "Birthday Wishes Classic", image: "images/BD-05.png" },
-      { code: "BD-06", category: "birthday", title: "Joyful Milestone Frame", image: "images/BD-06.png" },
+      { code: "BD-01", category: "birthday", orientation: "portrait", title: "Festive Birthday Portrait", image: "images/BD-01.png" },
+      { code: "BD-02", category: "birthday", orientation: "landscape", title: "Party Memories Landscape", image: "images/BD-02.png" },
+      { code: "BD-03", category: "birthday", orientation: "portrait", title: "Golden Celebration Frame", image: "images/BD-03.png" },
+      { code: "BD-04", category: "birthday", orientation: "landscape", title: "Sweet Cake & Balloons Collage", image: "images/BD-04.png" },
+      { code: "BD-05", category: "birthday", orientation: "portrait", title: "Birthday Wishes Classic", image: "images/BD-05.png" },
+      { code: "BD-06", category: "birthday", orientation: "landscape", title: "Joyful Milestone Panorama", image: "images/BD-06.png" },
 
       // Kids Photo Frame (6)
-      { code: "KD-01", category: "kids", title: "Little Star Kids Frame", image: "images/KD-01.png" },
-      { code: "KD-02", category: "kids", title: "Playful Moments Design", image: "images/KD-02.png" },
-      { code: "KD-03", category: "kids", title: "Pastel Cloud & Rainbow Frame", image: "images/KD-03.png" },
-      { code: "KD-04", category: "kids", title: "Storybook Childhood Collage", image: "images/KD-04.png" },
-      { code: "KD-05", category: "kids", title: "First Year Milestone Frame", image: "images/KD-05.png" },
-      { code: "KD-06", category: "kids", title: "Happy Kiddo Adventure", image: "images/KD-06.png" },
+      { code: "KD-01", category: "kids", orientation: "portrait", title: "Little Star Kids Portrait", image: "images/KD-01.png" },
+      { code: "KD-02", category: "kids", orientation: "landscape", title: "Playful Moments Landscape", image: "images/KD-02.png" },
+      { code: "KD-03", category: "kids", orientation: "portrait", title: "Pastel Cloud & Rainbow Frame", image: "images/KD-03.png" },
+      { code: "KD-04", category: "kids", orientation: "landscape", title: "Storybook Childhood Collage", image: "images/KD-04.png" },
+      { code: "KD-05", category: "kids", orientation: "portrait", title: "First Year Milestone Frame", image: "images/KD-05.png" },
+      { code: "KD-06", category: "kids", orientation: "landscape", title: "Happy Kiddo Adventure", image: "images/KD-06.png" },
 
       // Wedding Photo Frame (6)
-      { code: "WD-01", category: "wedding", title: "Royal Bridal Frame", image: "images/WD-01.png" },
-      { code: "WD-02", category: "wedding", title: "Golden Floral Design", image: "images/WD-02.png" },
-      { code: "WD-03", category: "wedding", title: "Classic Ivory & Gold Frame", image: "images/WD-03.png" },
-      { code: "WD-04", category: "wedding", title: "Forever Together Couple Frame", image: "images/WD-04.png" },
-      { code: "WD-05", category: "wedding", title: "Elegant Rose Keepsake", image: "images/WD-05.png" },
-      { code: "WD-06", category: "wedding", title: "Grand Wedding Memories", image: "images/WD-06.png" },
+      { code: "WD-01", category: "wedding", orientation: "portrait", title: "Royal Bridal Portrait", image: "images/WD-01.png" },
+      { code: "WD-02", category: "wedding", orientation: "landscape", title: "Golden Floral Landscape", image: "images/WD-02.png" },
+      { code: "WD-03", category: "wedding", orientation: "portrait", title: "Classic Ivory & Gold Frame", image: "images/WD-03.png" },
+      { code: "WD-04", category: "wedding", orientation: "landscape", title: "Forever Together Couple Frame", image: "images/WD-04.png" },
+      { code: "WD-05", category: "wedding", orientation: "portrait", title: "Elegant Rose Keepsake", image: "images/WD-05.png" },
+      { code: "WD-06", category: "wedding", orientation: "landscape", title: "Grand Wedding Memories", image: "images/WD-06.png" },
 
       // Moonlight Photo Frame (6)
-      { code: "ML-01", category: "moonlight", title: "Midnight Glow Frame", image: "images/ML-01.png" },
-      { code: "ML-02", category: "moonlight", title: "Starlit Horizon Design", image: "images/ML-02.png" },
-      { code: "ML-03", category: "moonlight", title: "Crescent Moon Dream Frame", image: "images/ML-03.png" },
-      { code: "ML-04", category: "moonlight", title: "Silver Night Sky Collage", image: "images/ML-04.png" },
-      { code: "ML-05", category: "moonlight", title: "Celestial Calm Frame", image: "images/ML-05.png" },
-      { code: "ML-06", category: "moonlight", title: "Quiet Evening Design", image: "images/ML-06.png" },
+      { code: "ML-01", category: "moonlight", orientation: "portrait", title: "Midnight Glow Portrait", image: "images/ML-01.png" },
+      { code: "ML-02", category: "moonlight", orientation: "landscape", title: "Starlit Horizon Landscape", image: "images/ML-02.png" },
+      { code: "ML-03", category: "moonlight", orientation: "portrait", title: "Crescent Moon Dream Frame", image: "images/ML-03.png" },
+      { code: "ML-04", category: "moonlight", orientation: "landscape", title: "Silver Night Sky Collage", image: "images/ML-04.png" },
+      { code: "ML-05", category: "moonlight", orientation: "portrait", title: "Celestial Calm Portrait", image: "images/ML-05.png" },
+      { code: "ML-06", category: "moonlight", orientation: "landscape", title: "Quiet Evening Panorama", image: "images/ML-06.png" },
 
       // Friendship Photo Frame (6)
-      { code: "FR-01", category: "friendship", title: "Best Friends Frame", image: "images/FR-01.png" },
-      { code: "FR-02", category: "friendship", title: "Squad Collage Design", image: "images/FR-02.png" },
-      { code: "FR-03", category: "friendship", title: "Terracotta & Sage Bond Frame", image: "images/FR-03.png" },
-      { code: "FR-04", category: "friendship", title: "Unforgettable Trip Memories", image: "images/FR-04.png" },
-      { code: "FR-05", category: "friendship", title: "True Friends Forever Frame", image: "images/FR-05.png" },
-      { code: "FR-06", category: "friendship", title: "Group Laughs Frame", image: "images/FR-06.png" },
+      { code: "FR-01", category: "friendship", orientation: "portrait", title: "Best Friends Portrait", image: "images/FR-01.png" },
+      { code: "FR-02", category: "friendship", orientation: "landscape", title: "Squad Collage Landscape", image: "images/FR-02.png" },
+      { code: "FR-03", category: "friendship", orientation: "portrait", title: "Terracotta & Sage Bond Frame", image: "images/FR-03.png" },
+      { code: "FR-04", category: "friendship", orientation: "landscape", title: "Unforgettable Trip Memories", image: "images/FR-04.png" },
+      { code: "FR-05", category: "friendship", orientation: "portrait", title: "True Friends Forever Frame", image: "images/FR-05.png" },
+      { code: "FR-06", category: "friendship", orientation: "landscape", title: "Group Laughs Wide Frame", image: "images/FR-06.png" },
 
       // Death Photo Frame (6)
-      { code: "DT-01", category: "death", title: "In Loving Memory Frame", image: "images/DT-01.png" },
-      { code: "DT-02", category: "death", title: "Eternal Tribute Design", image: "images/DT-02.png" },
-      { code: "DT-03", category: "death", title: "Peaceful Lily Remembrance", image: "images/DT-03.png" },
-      { code: "DT-04", category: "death", title: "Always in Our Hearts Frame", image: "images/DT-04.png" },
-      { code: "DT-05", category: "death", title: "Serene Tribute Keepsake", image: "images/DT-05.png" },
-      { code: "DT-06", category: "death", title: "Fond Memories Memorial", image: "images/DT-06.png" }
+      { code: "DT-01", category: "death", orientation: "portrait", title: "In Loving Memory Portrait", image: "images/DT-01.png" },
+      { code: "DT-02", category: "death", orientation: "landscape", title: "Eternal Tribute Landscape", image: "images/DT-02.png" },
+      { code: "DT-03", category: "death", orientation: "portrait", title: "Peaceful Lily Remembrance", image: "images/DT-03.png" },
+      { code: "DT-04", category: "death", orientation: "landscape", title: "Always in Our Hearts Frame", image: "images/DT-04.png" },
+      { code: "DT-05", category: "death", orientation: "portrait", title: "Serene Tribute Keepsake", image: "images/DT-05.png" },
+      { code: "DT-06", category: "death", orientation: "landscape", title: "Fond Memories Memorial", image: "images/DT-06.png" }
     ];
 
     let activeCategory = null;
@@ -504,30 +393,6 @@
       const siteUrl = window.location.href;
       const shareText = encodeURIComponent(`Check out KJ Photo Studio (By UTTAM K J CSC CENTRE) — Custom A4 Photo Frame Catalog: ${siteUrl}`);
       document.getElementById("topShareBtn").href = `https://api.whatsapp.com/send?text=${shareText}`;
-    }
-
-    function renderDonateOptions() {
-      const grid = document.getElementById("donateGrid");
-      grid.innerHTML = "";
-      donationTiers.forEach(tier => {
-        grid.innerHTML += `
-          <a class="donate-amt" href="${tier.link}" target="_blank" rel="noopener">${tier.label}</a>
-        `;
-      });
-    }
-
-    function openDonateModal() {
-      document.getElementById("donateModal").classList.remove("hidden");
-    }
-
-    function closeDonateModal() {
-      document.getElementById("donateModal").classList.add("hidden");
-    }
-
-    function closeDonateOnBackdrop(event) {
-      if (event.target.id === "donateModal") {
-        closeDonateModal();
-      }
     }
 
     function renderHome() {
@@ -558,4 +423,83 @@
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("categoryView").classList.remove("hidden");
       if (pushState && window.history && window.history.pushState) {
-        window.history.pushState({ view: "cate
+        window.history.pushState({ view: "category", catId }, "", "#category-" + catId);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderFrames();
+    }
+
+    function showHome(fromPopState = false) {
+      activeCategory = null;
+      document.getElementById("categoryView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      if (!fromPopState && window.history && window.history.pushState && window.location.hash) {
+        window.history.pushState({ view: "home" }, "", window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBackToHome(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      showHome(false);
+    }
+
+    window.addEventListener("popstate", function(event) {
+      if (event.state && event.state.view === "category" && event.state.catId) {
+        openCategory(event.state.catId, false);
+      } else {
+        showHome(true);
+      }
+    });
+
+    function renderFrames() {
+      const grid = document.getElementById("framesGrid");
+      grid.innerHTML = "";
+      const filtered = frames.filter(f => f.category === activeCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#64748b;">No frames in this category yet.</p>`;
+        return;
+      }
+
+      const siteUrl = window.location.href;
+
+      filtered.forEach(f => {
+        const label = f.orientation === "portrait" ? "A4 Portrait" : "A4 Landscape";
+        const shareMsg = encodeURIComponent(`Look at this A4 Photo Frame from KJ Photo Studio (By UTTAM K J CSC CENTRE): ${f.title} (Code: ${f.code}) - ${siteUrl}`);
+        const shareUrl = `https://api.whatsapp.com/send?text=${shareMsg}`;
+
+        grid.innerHTML += `
+          <div class="frame-card">
+            <div class="frame-preview" onclick="openLightbox('${f.image}')" title="Click to zoom">
+              <img src="${f.image}" alt="${f.title}" loading="lazy" />
+            </div>
+            <div class="frame-info">
+              <span class="badge ${f.orientation}">${label} • Code: ${f.code}</span>
+              <div class="frame-title">${f.title}</div>
+              <div class="frame-sub">A4 Print Ready • Tap image to zoom</div>
+              <div class="card-actions">
+                <a class="share-btn" href="${shareUrl}" target="_blank">Share on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
+
+    updateTopShareLink();
+    renderHome();
+  </script>
+</body>
+</html>
