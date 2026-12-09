@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KJ Photo Studio — By UTTAM K J CSC CENTRE</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #16a34a;
+      --donate-btn: #ea580c;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.3rem; color: var(--primary); font-weight: 800; letter-spacing: 0.02em; }
+    .brand p { font-size: 0.84rem; color: var(--muted); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-donate {
+      background: var(--donate-btn);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-donate:hover { opacity: 0.92; }
+    .header-wa {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-wa:hover { opacity: 0.92; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 36px 24px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { font-size: 1.8rem; margin-bottom: 4px; }
+    .hero .hero-byline {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #dbeafe;
+      margin-bottom: 10px;
+    }
+    .hero p { opacity: 0.92; max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+
+    /* 6 Category Cards Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .cat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12); }
+    .cat-thumb {
+      height: 265px;
+      background: #e2e8f0;
+      overflow: hidden;
+      position: relative;
+    }
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .cat-card:hover .cat-thumb img { transform: scale(1.04); }
+    .cat-count {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .cat-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+    .cat-body h3 { font-size: 1.15rem; margin-bottom: 5px; color: var(--text); }
+    .cat-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .cat-link { margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.9rem; }
+
+    /* Category Detail View */
+    .hidden { display: none !important; }
+    .topbar-controls {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .back-btn:hover { background: #f1f5f9; }
+
+    .section-title { font-size: 1.5rem; margin-bottom: 18px; color: var(--primary); }
+
+    /* Frames Grid — Larger Cards & Bigger Frame Previews */
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .frame-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .frame-preview {
+      height: 345px;
+      background: #eef2f6;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .frame-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+    }
+    .frame-info { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .frame-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .frame-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .share-btn {
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .share-btn:hover { opacity: 0.92; }
+
+    /* Donate Us Modal */
+    .donate-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 110;
+    }
+    .donate-box {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 26px 24px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+    .donate-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+    .donate-box h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 4px; }
+    .donate-box .donate-byline { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .donate-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .donate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .donate-amt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 8px;
+      border-radius: 10px;
+      border: 2px solid #fed7aa;
+      background: #fff7ed;
+      color: #c2410c;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .donate-amt:hover {
+      background: var(--donate-btn);
+      border-color: var(--donate-btn);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .donate-note { font-size: 0.78rem; color: var(--muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox img { max-width: 92vw; max-height: 86vh; border: 6px solid #fff; border-radius: 6px; }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .footer-donate-link {
+      color: var(--donate-btn);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.85rem;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="showHome()" style="cursor:pointer;">
+        <h1>KJ Photo Studio</h1>
+        <p>By UTTAM K J CSC CENTRE • Custom A4 Photo Frames &amp; Instant Printing</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="header-donate" onclick="openDonateModal()">Donate Us</button>
+        <a class="header-wa" id="topShareBtn" href="#" target="_blank">Share on WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW: 6 CATEGORIES -->
+    <section id="homeView">
+      <div class="hero">
+        <h2>KJ Photo Studio — A4 Photo Frame Catalog</h2>
+        <div class="hero-byline">By UTTAM K J CSC CENTRE</div>
+        <p>Select any category below to view all frame templates ready for printing.</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <!-- CATEGORY DETAIL VIEW -->
+    <section id="categoryView" class="hidden">
+      <div class="topbar-controls">
+        <button type="button" class="back-btn" onclick="goBackToHome(event)">← Back to All Categories</button>
+      </div>
+      <h2 class="section-title" id="categoryHeading">Category Designs</h2>
+      <div class="frames-grid" id="framesGrid"></div>
+    </section>
+  </main>
+
+  <!-- DONATE US MODAL -->
+  <div id="donateModal" class="donate-modal hidden" onclick="closeDonateOnBackdrop(event)">
+    <div class="donate-box">
+      <button type="button" class="donate-close" onclick="closeDonateModal()">&times;</button>
+      <h3>Support KJ Photo Studio</h3>
+      <div class="donate-byline">By UTTAM K J CSC CENTRE</div>
+      <p>Select an amount below to contribute securely via Cashfree.</p>
+      <div class="donate-grid" id="donateGrid"></div>
+      <div class="donate-note">Secured by Cashfree Payments • UPI, Cards &amp; Net Banking</div>
+    </div>
+  </div>
+
+  <!-- ZOOM POPUP -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="Full Frame Preview" />
+  </div>
+
+  <footer>
+    KJ Photo Studio (By UTTAM K J CSC CENTRE) • Custom A4 Photo Frames
+    <button type="button" class="footer-donate-link" onclick="openDonateModal()">Donate Us</button>
+  </footer>
+
+  <script>
+    // 1. CASHFREE DONATION LINKS (Replace each URL with your exact Cashfree Payment Link for that amount)
+    const donationTiers = [
+      { amount: 100,  label: "₹100",  link: "https://payments.cashfree.com/forms/kjphotostudio-100" },
+      { amount: 200,  label: "₹200",  link: "https://payments.cashfree.com/forms/kjphotostudio-200" },
+      { amount: 300,  label: "₹300",  link: "https://payments.cashfree.com/forms/kjphotostudio-300" },
+      { amount: 500,  label: "₹500",  link: "https://payments.cashfree.com/forms/kjphotostudio-500" },
+      { amount: 1000, label: "₹1000", link: "https://payments.cashfree.com/forms/kjphotostudio-1000" },
+      { amount: 2000, label: "₹2000", link: "https://payments.cashfree.com/forms/kjphotostudio-2000" }
+    ];
+
+    // 2. YOUR 6 CATEGORIES (Save your 6 cover images in the "images/" folder with these exact filenames)
+    const categories = [
+      {
+        id: "birthday",
+        title: "Birthday Photo Frame",
+        desc: "Celebration, cake, balloon & birthday collage A4 frames",
+        cover: "images/cover-birthday.png"
+      },
+      {
+        id: "kids",
+        title: "Kids Photo Frame",
+        desc: "Playful baby, childhood & milestone A4 frame designs",
+        cover: "images/cover-kids.png"
+      },
+      {
+        id: "wedding",
+        title: "Wedding Photo Frame",
+        desc: "Classic gold, floral & bridal couple A4 frames",
+        cover: "images/cover-wedding.png"
+      },
+      {
+        id: "moonlight",
+        title: "Moonlight Photo Frame",
+        desc: "Dreamy night-sky, romantic & serene A4 frame templates",
+        cover: "images/cover-moonlight.png"
+      },
+      {
+        id: "friendship",
+        title: "Friendship Photo Frame",
+        desc: "Group memories, best friends & modern collage frames",
+        cover: "images/cover-friendship.png"
+      },
+      {
+        id: "death",
+        title: "Death Photo Frame",
+        desc: "Respectful memorial, tribute & remembrance A4 frames",
+        cover: "images/cover-death.png"
+      }
+    ];
+
+    // 3. YOUR FRAME TEMPLATES (6 per category)
+    const frames = [
+      // Birthday Photo Frame (6)
+      { code: "BD-01", category: "birthday", title: "Festive Birthday Design 1", image: "images/BD-01.png" },
+      { code: "BD-02", category: "birthday", title: "Party Memories Design 2", image: "images/BD-02.png" },
+      { code: "BD-03", category: "birthday", title: "Golden Celebration Frame", image: "images/BD-03.png" },
+      { code: "BD-04", category: "birthday", title: "Sweet Cake & Balloons Collage", image: "images/BD-04.png" },
+      { code: "BD-05", category: "birthday", title: "Birthday Wishes Classic", image: "images/BD-05.png" },
+      { code: "BD-06", category: "birthday", title: "Joyful Milestone Frame", image: "images/BD-06.png" },
+
+      // Kids Photo Frame (6)
+      { code: "KD-01", category: "kids", title: "Little Star Kids Frame", image: "images/KD-01.png" },
+      { code: "KD-02", category: "kids", title: "Playful Moments Design", image: "images/KD-02.png" },
+      { code: "KD-03", category: "kids", title: "Pastel Cloud & Rainbow Frame", image: "images/KD-03.png" },
+      { code: "KD-04", category: "kids", title: "Storybook Childhood Collage", image: "images/KD-04.png" },
+      { code: "KD-05", category: "kids", title: "First Year Milestone Frame", image: "images/KD-05.png" },
+      { code: "KD-06", category: "kids", title: "Happy Kiddo Adventure", image: "images/KD-06.png" },
+
+      // Wedding Photo Frame (6)
+      { code: "WD-01", category: "wedding", title: "Royal Bridal Frame", image: "images/WD-01.png" },
+      { code: "WD-02", category: "wedding", title: "Golden Floral Design", image: "images/WD-02.png" },
+      { code: "WD-03", category: "wedding", title: "Classic Ivory & Gold Frame", image: "images/WD-03.png" },
+      { code: "WD-04", category: "wedding", title: "Forever Together Couple Frame", image: "images/WD-04.png" },
+      { code: "WD-05", category: "wedding", title: "Elegant Rose Keepsake", image: "images/WD-05.png" },
+      { code: "WD-06", category: "wedding", title: "Grand Wedding Memories", image: "images/WD-06.png" },
+
+      // Moonlight Photo Frame (6)
+      { code: "ML-01", category: "moonlight", title: "Midnight Glow Frame", image: "images/ML-01.png" },
+      { code: "ML-02", category: "moonlight", title: "Starlit Horizon Design", image: "images/ML-02.png" },
+      { code: "ML-03", category: "moonlight", title: "Crescent Moon Dream Frame", image: "images/ML-03.png" },
+      { code: "ML-04", category: "moonlight", title: "Silver Night Sky Collage", image: "images/ML-04.png" },
+      { code: "ML-05", category: "moonlight", title: "Celestial Calm Frame", image: "images/ML-05.png" },
+      { code: "ML-06", category: "moonlight", title: "Quiet Evening Design", image: "images/ML-06.png" },
+
+      // Friendship Photo Frame (6)
+      { code: "FR-01", category: "friendship", title: "Best Friends Frame", image: "images/FR-01.png" },
+      { code: "FR-02", category: "friendship", title: "Squad Collage Design", image: "images/FR-02.png" },
+      { code: "FR-03", category: "friendship", title: "Terracotta & Sage Bond Frame", image: "images/FR-03.png" },
+      { code: "FR-04", category: "friendship", title: "Unforgettable Trip Memories", image: "images/FR-04.png" },
+      { code: "FR-05", category: "friendship", title: "True Friends Forever Frame", image: "images/FR-05.png" },
+      { code: "FR-06", category: "friendship", title: "Group Laughs Frame", image: "images/FR-06.png" },
+
+      // Death Photo Frame (6)
+      { code: "DT-01", category: "death", title: "In Loving Memory Frame", image: "images/DT-01.png" },
+      { code: "DT-02", category: "death", title: "Eternal Tribute Design", image: "images/DT-02.png" },
+      { code: "DT-03", category: "death", title: "Peaceful Lily Remembrance", image: "images/DT-03.png" },
+      { code: "DT-04", category: "death", title: "Always in Our Hearts Frame", image: "images/DT-04.png" },
+      { code: "DT-05", category: "death", title: "Serene Tribute Keepsake", image: "images/DT-05.png" },
+      { code: "DT-06", category: "death", title: "Fond Memories Memorial", image: "images/DT-06.png" }
+    ];
+
+    let activeCategory = null;
+
+    function updateTopShareLink() {
+      const siteUrl = window.location.href;
+      const shareText = encodeURIComponent(`Check out KJ Photo Studio (By UTTAM K J CSC CENTRE) — Custom A4 Photo Frame Catalog: ${siteUrl}`);
+      document.getElementById("topShareBtn").href = `https://api.whatsapp.com/send?text=${shareText}`;
+    }
+
+    function renderDonateOptions() {
+      const grid = document.getElementById("donateGrid");
+      grid.innerHTML = "";
+      donationTiers.forEach(tier => {
+        grid.innerHTML += `
+          <a class="donate-amt" href="${tier.link}" target="_blank" rel="noopener">${tier.label}</a>
+        `;
+      });
+    }
+
+    function openDonateModal() {
+      document.getElementById("donateModal").classList.remove("hidden");
+    }
+
+    function closeDonateModal() {
+      document.getElementById("donateModal").classList.add("hidden");
+    }
+
+    function closeDonateOnBackdrop(event) {
+      if (event.target.id === "donateModal") {
+        closeDonateModal();
+      }
+    }
+
+    function renderHome() {
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
+      categories.forEach(cat => {
+        const count = frames.filter(f => f.category === cat.id).length;
+        grid.innerHTML += `
+          <div class="cat-card" onclick="openCategory('${cat.id}')">
+            <div class="cat-thumb">
+              <img src="${cat.cover}" alt="${cat.title}" loading="lazy" />
+              <span class="cat-count">${count} Designs</span>
+            </div>
+            <div class="cat-body">
+              <h3>${cat.title}</h3>
+              <p>${cat.desc}</p>
+              <span class="cat-link">View Designs →</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openCategory(catId, pushState = true) {
+      activeCategory = catId;
+      const catObj = categories.find(c => c.id === catId);
+      document.getElementById("categoryHeading").textContent = catObj.title + " — All Designs";
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("categoryView").classList.remove("hidden");
+      if (pushState && window.history && window.history.pushState) {
+        window.history.pushState({ view: "cate
