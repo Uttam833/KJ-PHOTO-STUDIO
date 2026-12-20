@@ -3,6 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: transparent; display: flex; justify-content: center; padding: 20px; color: #0f172a; }
+    .donate-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      text-align: center;
+    }
+    .donate-card h2 { font-size: 1.4rem; color: #1e3a8a; margin-bottom: 6px; }
+    .donate-card p { font-size: 0.9rem; color: #64748b; margin-bottom: 20px; }
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .amt-btn {
+      padding: 12px 8px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .amt-btn:hover { border-color: #1e3a8a; }
+    .amt-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+    .payu-slot {
+      min-height: 64px;
+      padding: 14px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .slot-label { font-size: 0.85rem; color: #475569; margin-bottom: 10px; font-weight: 600; }
+    .hidden { display: none; }
+    .secure-note { font-size: 0.78rem; color: #64748b; margin-top: 14px; }
+  </style>
+</head>
+<body>
+
+  <div class="donate-card">
+    <h2>Support Our Work</h2>
+    <p>Choose an amount below or select Custom Amount to enter any contribution on PayU.</p>
+
+    <div class="amount-grid">
+      <button class="amt-btn active" onclick="selectTier('100', this)">₹100</button>
+      <button class="amt-btn" onclick="selectTier('200', this)">₹200</button>
+      <button class="amt-btn" onclick="selectTier('300', this)">₹300</button>
+      <button class="amt-btn" onclick="selectTier('500', this)">₹500</button>
+      <button class="amt-btn" onclick="selectTier('1000', this)">₹1000</button>
+      <button class="amt-btn" onclick="selectTier('custom', this)">Any Amount</button>
+    </div>
+
+    <!-- ₹100 PayU Button Slot -->
+    <div id="slot-100" class="payu-slot">
+      <div class="slot-label">Selected Contribution: ₹100</div>
+      <!-- PASTE PAYU BUTTON CODE FOR ₹100 HERE -->
+    </div>
+
+    <!-- ₹200 PayU Button Slot -->
+    <div id="slot-200" class="payu-slot hidden">
+      <div class="slot-label">Selected Contribution: ₹200</div>
+      <!-- PASTE PAYU BUTTON CODE FOR ₹200 HERE -->
+    </div>
+
+    <!-- ₹300 PayU Button Slot -->
+    <div id="slot-300" class="payu-slot hidden">
+      <div class="slot-label">Selected Contribution: ₹300</div>
+      <!-- PASTE PAYU BUTTON CODE FOR ₹300 HERE -->
+    </div>
+
+    <!-- ₹500 PayU Button Slot -->
+    <div id="slot-500" class="payu-slot hidden">
+      <div class="slot-label">Selected Contribution: ₹500</div>
+      <!-- PASTE PAYU BUTTON CODE FOR ₹500 HERE -->
+    </div>
+
+    <!-- ₹1000 PayU Button Slot -->
+    <div id="slot-1000" class="payu-slot hidden">
+      <div class="slot-label">Selected Contribution: ₹1000</div>
+      <!-- PASTE PAYU BUTTON CODE FOR ₹1000 HERE -->
+    </div>
+
+    <!-- Custom / Random Amount PayU Button Slot -->
+    <div id="slot-custom" class="payu-slot hidden">
+      <div class="slot-label">Enter any custom amount on the next screen</div>
+      <!-- PASTE PAYU OPEN/CUSTOM AMOUNT BUTTON CODE HERE -->
+    </div>
+
+    <div class="secure-note">🔒 Secured by PayU • Supports UPI, Cards &amp; Net Banking</div>
+  </div>
+
+  <script>
+    function selectTier(tier, btn) {
+      document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.payu-slot').forEach(s => s.classList.add('hidden'));
+      document.getElementById('slot-' + tier).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
+Important Tips Before Going Live
+Use Live Mode Keys/Buttons: Make sure your PayU merchant KYC is approved and you generate the buttons from the Live Dashboard (not Test/Sandbox mode) before publishing.
+
+Test One Payment: After clicking Publish on Google Sites, open your live page on your phone and test a small UPI payment (e.g., ₹100 or ₹1 via the Custom Amount button) to verify that PayU's checkout popup/redirect opens cleanly without iframe restrictions.
+
+Alternative via Payment Links: If Google Sites' sandboxed iframe ever blocks a PayU script popup on mobile browsers, create PayU Payment Links (including a Partial/Custom Amount link) in Payment Tools → Payment Links and link standard Google Sites buttons directly to those [https://pmny.in/](https://pmny.in/)... URLs.
+
+I need a GitHub pages for pg studio with 6 category birthday photo frame, kids photo frame, wedding photo frame, moonlight photo frame, Friendship photo frame and death photo frame.
+
+Here is a complete, single-file PG STUDIO catalog website ready for GitHub Pages, featuring all 6 categories you requested (Birthday Photo Frame, Kids Photo Frame, Wedding Photo Frame, Moonlight Photo Frame, Friendship Photo Frame, and Death Photo Frame).
+
+Clicking any category card on the home page opens that category's dedicated view with A4 Portrait and A4 Landscape filters, full-screen image zoom, and one-click Order on WhatsApp buttons pre-filled with the frame code.
+
+Step 1: Create index.html for PG STUDIO
+Create a folder on your computer named pg-studio, save the code below as index.html, and create an images folder inside it for your exported frame PNGs.
+
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PG STUDIO — Custom A4 Photo Frame Catalog</title>
   <style>
     :root {
@@ -13,9 +153,821 @@
       --primary: #1e3a8a;
       --primary-light: #eff6ff;
       --accent: #16a34a;
-      --order-btn: #2563eb;
-      --donate-btn: #ea580c;
-      --contact-btn: #0f172a;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.3rem; color: var(--primary); font-weight: 800; letter-spacing: 0.02em; }
+    .brand p { font-size: 0.84rem; color: var(--muted); }
+    .header-wa {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 36px 24px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    .hero p { opacity: 0.92; max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+
+    /* 6 Category Cards Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .cat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12); }
+    .cat-thumb {
+      height: 220px;
+      background: #e2e8f0;
+      overflow: hidden;
+      position: relative;
+    }
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .cat-card:hover .cat-thumb img { transform: scale(1.04); }
+    .cat-count {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .cat-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+    .cat-body h3 { font-size: 1.15rem; margin-bottom: 5px; color: var(--text); }
+    .cat-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .cat-link { margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.9rem; }
+
+    /* Category Detail View */
+    .hidden { display: none !important; }
+    .topbar-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .back-btn:hover { background: #f1f5f9; }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .section-title { font-size: 1.5rem; margin-bottom: 18px; color: var(--primary); }
+
+    /* Frames Grid */
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .frame-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .frame-preview {
+      height: 280px;
+      background: #eef2f6;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .frame-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+    }
+    .frame-info { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .badge.landscape { background: #fef3c7; color: #92400e; }
+    .frame-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .frame-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .order-btn {
+      margin-top: auto;
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox img { max-width: 92vw; max-height: 86vh; border: 6px solid #fff; border-radius: 6px; }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="showHome()" style="cursor:pointer;">
+        <h1>PG STUDIO</h1>
+        <p>Custom A4 Photo Frames, Gifts &amp; Instant Printing</p>
+      </div>
+      <a class="header-wa" id="topWaBtn" href="#" target="_blank">Order on WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW: 6 CATEGORIES -->
+    <section id="homeView">
+      <div class="hero">
+        <h2>PG STUDIO — A4 Photo Frame Catalog</h2>
+        <p>Select any category below to view Portrait &amp; Landscape frame templates ready for printing.</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <!-- CATEGORY DETAIL VIEW -->
+    <section id="categoryView" class="hidden">
+      <div class="topbar-controls">
+        <button class="back-btn" onclick="showHome()">← Back to All Categories</button>
+        <div class="filter-group">
+          <button class="filter-btn active" onclick="setOrientation('all', this)">All A4 Designs</button>
+          <button class="filter-btn" onclick="setOrientation('portrait', this)">A4 Portrait (Vertical)</button>
+          <button class="filter-btn" onclick="setOrientation('landscape', this)">A4 Landscape (Horizontal)</button>
+        </div>
+      </div>
+      <h2 class="section-title" id="categoryHeading">Category Designs</h2>
+      <div class="frames-grid" id="framesGrid"></div>
+    </section>
+  </main>
+
+  <!-- ZOOM POPUP -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="Full Frame Preview" />
+  </div>
+
+  <footer>
+    PG STUDIO • Custom A4 Portrait &amp; Landscape Photo Frames
+  </footer>
+
+  <script>
+    // 1. REPLACE WITH YOUR WHATSAPP NUMBER (WITH COUNTRY CODE, e.g. "919876543210")
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+    // 2. YOUR 6 CATEGORIES (Replace cover URLs with "images/cover-xxx.png" when ready)
+    const categories = [
+      {
+        id: "birthday",
+        title: "Birthday Photo Frame",
+        desc: "Celebration, cake, balloon & birthday collage A4 frames",
+        cover: "https://placehold.co/600x420/1e3a8a/ffffff?text=Birthday+Photo+Frame"
+      },
+      {
+        id: "kids",
+        title: "Kids Photo Frame",
+        desc: "Playful baby, childhood & milestone A4 frame designs",
+        cover: "https://placehold.co/600x420/6d28d9/ffffff?text=Kids+Photo+Frame"
+      },
+      {
+        id: "wedding",
+        title: "Wedding Photo Frame",
+        desc: "Classic gold, floral & bridal couple A4 frames",
+        cover: "https://placehold.co/600x420/92400e/ffffff?text=Wedding+Photo+Frame"
+      },
+      {
+        id: "moonlight",
+        title: "Moonlight Photo Frame",
+        desc: "Dreamy night-sky, romantic & serene A4 frame templates",
+        cover: "https://placehold.co/600x420/0f172a/e2e8f0?text=Moonlight+Photo+Frame"
+      },
+      {
+        id: "friendship",
+        title: "Friendship Photo Frame",
+        desc: "Group memories, best friends & modern collage frames",
+        cover: "https://placehold.co/600x420/065f46/ffffff?text=Friendship+Photo+Frame"
+      },
+      {
+        id: "death",
+        title: "Death Photo Frame",
+        desc: "Respectful memorial, tribute & remembrance A4 frames",
+        cover: "https://placehold.co/600x420/334155/f8fafc?text=Death+Photo+Frame"
+      }
+    ];
+
+    // 3. ADD YOUR FRAME TEMPLATES HERE
+    // Replace image URLs with "images/your-file.png"
+    const frames = [
+      // Birthday Photo Frame
+      { code: "BD-01", category: "birthday", orientation: "portrait", title: "Festive Birthday Portrait", image: "https://placehold.co/420x594/1e3a8a/ffffff?text=BD-01+Portrait" },
+      { code: "BD-02", category: "birthday", orientation: "landscape", title: "Party Memories Landscape", image: "https://placehold.co/594x420/1d4ed8/ffffff?text=BD-02+Landscape" },
+
+      // Kids Photo Frame
+      { code: "KD-01", category: "kids", orientation: "portrait", title: "Little Star Kids Portrait", image: "https://placehold.co/420x594/6d28d9/ffffff?text=KD-01+Portrait" },
+      { code: "KD-02", category: "kids", orientation: "landscape", title: "Playful Moments Landscape", image: "https://placehold.co/594x420/7c3aed/ffffff?text=KD-02+Landscape" },
+
+      // Wedding Photo Frame
+      { code: "WD-01", category: "wedding", orientation: "portrait", title: "Royal Bridal Portrait", image: "https://placehold.co/420x594/92400e/ffffff?text=WD-01+Portrait" },
+      { code: "WD-02", category: "wedding", orientation: "landscape", title: "Golden Floral Landscape", image: "https://placehold.co/594x420/b45309/ffffff?text=WD-02+Landscape" },
+
+      // Moonlight Photo Frame
+      { code: "ML-01", category: "moonlight", orientation: "portrait", title: "Midnight Glow Portrait", image: "https://placehold.co/420x594/0f172a/e2e8f0?text=ML-01+Portrait" },
+      { code: "ML-02", category: "moonlight", orientation: "landscape", title: "Starlit Horizon Landscape", image: "https://placehold.co/594x420/1e293b/e2e8f0?text=ML-02+Landscape" },
+
+      // Friendship Photo Frame
+      { code: "FR-01", category: "friendship", orientation: "portrait", title: "Best Friends Portrait", image: "https://placehold.co/420x594/065f46/ffffff?text=FR-01+Portrait" },
+      { code: "FR-02", category: "friendship", orientation: "landscape", title: "Squad Collage Landscape", image: "https://placehold.co/594x420/047857/ffffff?text=FR-02+Landscape" },
+
+      // Death Photo Frame
+      { code: "DT-01", category: "death", orientation: "portrait", title: "In Loving Memory Portrait", image: "https://placehold.co/420x594/334155/f8fafc?text=DT-01+Portrait" },
+      { code: "DT-02", category: "death", orientation: "landscape", title: "Eternal Tribute Landscape", image: "https://placehold.co/594x420/475569/f8fafc?text=DT-02+Landscape" }
+    ];
+
+    let activeCategory = null;
+    let activeOrientation = "all";
+
+    document.getElementById("topWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello PG STUDIO, I want to order an A4 photo frame.")}`;
+
+    function renderHome() {
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
+      categories.forEach(cat => {
+        const count = frames.filter(f => f.category === cat.id).length;
+        grid.innerHTML += `
+          <div class="cat-card" onclick="openCategory('${cat.id}')">
+            <div class="cat-thumb">
+              <img src="${cat.cover}" alt="${cat.title}" loading="lazy" />
+              <span class="cat-count">${count} Designs</span>
+            </div>
+            <div class="cat-body">
+              <h3>${cat.title}</h3>
+              <p>${cat.desc}</p>
+              <span class="cat-link">View Designs →</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openCategory(catId) {
+      activeCategory = catId;
+      activeOrientation = "all";
+      document.querySelectorAll(".filter-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      const catObj = categories.find(c => c.id === catId);
+      document.getElementById("categoryHeading").textContent = catObj.title + " — A4 Templates";
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("categoryView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderFrames();
+    }
+
+    function showHome() {
+      activeCategory = null;
+      document.getElementById("categoryView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setOrientation(type, btn) {
+      activeOrientation = type;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderFrames();
+    }
+
+    function renderFrames() {
+      const grid = document.getElementById("framesGrid");
+      grid.innerHTML = "";
+      const filtered = frames.filter(f =>
+        f.category === activeCategory &&
+        (activeOrientation === "all" || f.orientation === activeOrientation)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#64748b;">No frames in this orientation yet.</p>`;
+        return;
+      }
+
+      filtered.forEach(f => {
+        const label = f.orientation === "portrait" ? "A4 Portrait" : "A4 Landscape";
+        const msg = encodeURIComponent(`Hello PG STUDIO, I want to print Frame Code: ${f.code} (${f.title}). Sending my photo now.`);
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+        grid.innerHTML += `
+          <div class="frame-card">
+            <div class="frame-preview" onclick="openLightbox('${f.image}')" title="Click to zoom">
+              <img src="${f.image}" alt="${f.title}" loading="lazy" />
+            </div>
+            <div class="frame-info">
+              <span class="badge ${f.orientation}">${label} • Code: ${f.code}</span>
+              <div class="frame-title">${f.title}</div>
+              <div class="frame-sub">A4 Print Ready • Tap image to zoom</div>
+              <a class="order-btn" href="${waUrl}" target="_blank">Order ${f.code} on WhatsApp</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
+Step 2: Publish on GitHub Pages
+Go to github.com and click + → New repository.
+
+Name it pg-studio-frames (keep it Public) and click Create repository.
+
+Click uploading an existing file, upload your index.html file and images/ folder (with your exported frame images), and click Commit changes.
+
+Open Settings → Pages, set Branch to main (folder /root), and click Save.
+
+After about a minute, your site will be live at https://<your-username>.github.io/pg-studio-frames/.
+
+Step 3: Adding Your Images & New Frames
+Put your PNG previews inside the images/ folder (for example, images/BD-01.png, images/ML-01.png, images/DT-01.png).
+
+In index.html, update each item's image: path inside the frames array and commit the change to update the live site immediately.
+
+Would you like cover images generated for the Moonlight Photo Frame and Death Photo Frame categories as well?
+
+Add cover images for each category.
+
+Here are the first four category cover images for your PG STUDIO catalog:
+
+Birthday Photo Frame — Festive balloons, confetti, bunting, and celebratory framing on a warm cream backdrop.
+
+, AI generated
+Kids Photo Frame — Playful pastel stars, clouds, rainbows, and friendly storybook borders on a soft sky background.
+
+, AI generated
+Wedding Photo Frame — Warm gold accents, soft white and cream roses, and a classic border on an ivory studio background.
+
+, AI generated
+Moonlight Photo Frame — A glowing crescent moon, soft silver stars, and night clouds framed in deep navy and indigo.
+
+, AI generated
+Would you like me to generate the remaining two cover images (Friendship Photo Frame and Death Photo Frame) in the next turn?
+
+Generate remaing two cover image and also attached to the file.
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+Here are the remaining two category cover images for your PG STUDIO catalog, along with the updated index.html file already linked to all six cover image filenames:
+
+5. Friendship Photo Frame Cover
+, AI generated
+6. Death / Memorial Photo Frame Cover
+, AI generated
+Folder Setup for GitHub Pages
+Download the 6 cover images and place them inside an images folder next to your downloaded index.html file using these exact filenames:
+
+index.html
+
+images/cover-birthday.png
+
+images/cover-kids.png
+
+images/cover-wedding.png
+
+images/cover-moonlight.png
+
+images/cover-friendship.png
+
+images/cover-death.png
+
+Upload both index.html and the images folder to your GitHub repository, update WHATSAPP_NUMBER on line 246 of index.html, and your PG STUDIO catalog will display all six custom category covers immediately.
+
+i don't want order on whatsapp instead share on whatsapp should there. change order product code on whatsapp into 'order now' with cashfree link. also for each category which image name should i use to show on website
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+Here is the updated index.html for PG STUDIO with your requested changes:
+
+Top Header Button: Changed to Share on WhatsApp so visitors can forward your catalog link to friends and family.
+
+Frame Cards: Replaced the WhatsApp order button with a primary Order Now button linked to Cashfree (cashfreeLink), plus a Share on WhatsApp button underneath so customers can share individual designs.
+
+Exact Image Filenames to Use in Your images/ Folder
+Save all your images inside a single folder named images next to index.html using these exact names (note that GitHub Pages is case-sensitive, so keep .png lowercase and code prefixes uppercase):
+
+1. Home Page Category Cover Images (6 Files)
+Category	Required Filename
+Birthday Photo Frame	images/cover-birthday.png
+Kids Photo Frame	images/cover-kids.png
+Wedding Photo Frame	images/cover-wedding.png
+Moonlight Photo Frame	images/cover-moonlight.png
+Friendship Photo Frame	images/cover-friendship.png
+Death Photo Frame	images/cover-death.png
+2. Individual Frame Design Images (Inside Each Category)
+Category	Prefix	Image Filenames to Save in images/
+Birthday Photo Frame	BD-	images/BD-01.png, images/BD-02.png, images/BD-03.png ...
+Kids Photo Frame	KD-	images/KD-01.png, images/KD-02.png, images/KD-03.png ...
+Wedding Photo Frame	WD-	images/WD-01.png, images/WD-02.png, images/WD-03.png ...
+Moonlight Photo Frame	ML-	images/ML-01.png, images/ML-02.png, images/ML-03.png ...
+Friendship Photo Frame	FR-	images/FR-01.png, images/FR-02.png, images/FR-03.png ...
+Death Photo Frame	DT-	images/DT-01.png, images/DT-02.png, images/DT-03.png ...
+How to Add Your Cashfree Payment Links
+In index.html, look at the frames list (starting around line 277):
+
+JavaScript
+{ code: "BD-01", category: "birthday", orientation: "portrait", title: "Festive Birthday Portrait", image: "images/BD-01.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+Replace "[https://payments.cashfree.com/forms/pgstudio](https://payments.cashfree.com/forms/pgstudio)" with your actual Cashfree Payment Form or Payment Link URL (you can use one common Cashfree form URL where customers enter the Frame Code and upload their photo, or paste a unique Cashfree link for each design).
+
+can i use image url instead of uploading all the images
+
+Yes—you can use direct image URLs instead of uploading every image file to GitHub. That saves time when you are adding dozens of Canva designs or testing layouts quickly.
+
+Best & Most Reliable Ways to Use Image URLs
+Direct Image Host URLs (Fastest & Most Reliable)
+
+If you host your PNG previews on an image host that provides a direct image URL (ending in .png, .jpg, or .webp), paste that URL straight into cover: or image: in index.html.
+
+Google Drive Direct Image Links
+
+Upload your Canva PNG to Google Drive and set access to Anyone with the link.
+
+Copy the File ID from the share link ([https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing](https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing)) and use this format in index.html:
+
+JavaScript
+image: "https://lh3.googleusercontent.com/d/YOUR_FILE_ID"
+Mix & Match Local + URLs
+
+You don't have to choose all-or-nothing. You can keep local files like "images/cover-birthday.png" for some items and paste external URLs for others in the same categories or frames array.
+
+How to Update index.html with URLs
+In your categories or frames array, simply replace the "images/..." path with your full URL:
+
+JavaScript
+{
+  code: "BD-01",
+  category: "birthday",
+  orientation: "portrait",
+  title: "Festive Birthday Portrait",
+  image: "https://lh3.googleusercontent.com/d/YOUR_FILE_ID",
+  cashfreeLink: "https://payments.cashfree.com/forms/pgstudio"
+}
+Things to Watch Out For
+Avoid Canva Editor / Share Page Links: A normal Canva share link opens a webpage, not a raw image, so <img> tags will not render it properly. Always export a PNG/JPG first.
+
+Avoid Google Drive /view Links: Standard /file/d/.../view links load an HTML viewer page rather than the raw image. Use [https://lh3.googleusercontent.com/d/YOUR_FILE_ID](https://lh3.googleusercontent.com/d/YOUR_FILE_ID) or a direct image URL instead.
+
+Check External Link Stability: If a third-party host or Google Drive file is deleted or set back to private, the image on your live GitHub Pages site will break. For permanent catalog items you plan to keep long-term, uploading the final PNGs to your images/ folder in GitHub is still the safest bet.
+
+Would you like me to adjust index.html to include a helper field or sample Google Drive URL format so it's even easier for you to paste links in?
+
+6 title for each category because i want to add 6 images per catergory.
+
+Here are 6 frame titles per category (36 titles total across all 6 categories) with matching frame codes (BD-01 to BD-06, KD-01 to KD-06, etc.) and alternating A4 Portrait and A4 Landscape orientations so your catalog has variety ready to paste into index.html.
+
+1. Birthday Photo Frame (BD-01 to BD-06)
+BD-01 (Portrait) — Festive Birthday Portrait
+
+BD-02 (Landscape) — Party Memories Landscape
+
+BD-03 (Portrait) — Golden Celebration Frame
+
+BD-04 (Landscape) — Sweet Cake & Balloons Collage
+
+BD-05 (Portrait) — Birthday Wishes Classic
+
+BD-06 (Landscape) — Joyful Milestone Panorama
+
+2. Kids Photo Frame (KD-01 to KD-06)
+KD-01 (Portrait) — Little Star Kids Portrait
+
+KD-02 (Landscape) — Playful Moments Landscape
+
+KD-03 (Portrait) — Pastel Cloud & Rainbow Frame
+
+KD-04 (Landscape) — Storybook Childhood Collage
+
+KD-05 (Portrait) — First Year Milestone Frame
+
+KD-06 (Landscape) — Happy Kiddo Adventure
+
+3. Wedding Photo Frame (WD-01 to WD-06)
+WD-01 (Portrait) — Royal Bridal Portrait
+
+WD-02 (Landscape) — Golden Floral Landscape
+
+WD-03 (Portrait) — Classic Ivory & Gold Frame
+
+WD-04 (Landscape) — Forever Together Couple Frame
+
+WD-05 (Portrait) — Elegant Rose Keepsake
+
+WD-06 (Landscape) — Grand Wedding Memories
+
+4. Moonlight Photo Frame (ML-01 to ML-06)
+ML-01 (Portrait) — Midnight Glow Portrait
+
+ML-02 (Landscape) — Starlit Horizon Landscape
+
+ML-03 (Portrait) — Crescent Moon Dream Frame
+
+ML-04 (Landscape) — Silver Night Sky Collage
+
+ML-05 (Portrait) — Celestial Calm Portrait
+
+ML-06 (Landscape) — Quiet Evening Panorama
+
+5. Friendship Photo Frame (FR-01 to FR-06)
+FR-01 (Portrait) — Best Friends Portrait
+
+FR-02 (Landscape) — Squad Collage Landscape
+
+FR-03 (Portrait) — Terracotta & Sage Bond Frame
+
+FR-04 (Landscape) — Unforgettable Trip Memories
+
+FR-05 (Portrait) — True Friends Forever Frame
+
+FR-06 (Landscape) — Group Laughs Wide Frame
+
+6. Death Photo Frame (DT-01 to DT-06)
+DT-01 (Portrait) — In Loving Memory Portrait
+
+DT-02 (Landscape) — Eternal Tribute Landscape
+
+DT-03 (Portrait) — Peaceful Lily Remembrance
+
+DT-04 (Landscape) — Always in Our Hearts Frame
+
+DT-05 (Portrait) — Serene Tribute Keepsake
+
+DT-06 (Landscape) — Fond Memories Memorial
+
+Ready-to-Paste frames Array for index.html
+Replace the const frames = [ ... ]; section in index.html with this block, then swap each image: URL and cashfreeLink: URL as you add your 6 images per category:
+
+JavaScript
+    const frames = [
+      // Birthday Photo Frame (6)
+      { code: "BD-01", category: "birthday", orientation: "portrait", title: "Festive Birthday Portrait", image: "https://placehold.co/420x594/1e3a8a/ffffff?text=BD-01", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "BD-02", category: "birthday", orientation: "landscape", title: "Party Memories Landscape", image: "https://placehold.co/594x420/1d4ed8/ffffff?text=BD-02", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "BD-03", category: "birthday", orientation: "portrait", title: "Golden Celebration Frame", image: "https://placehold.co/420x594/1e40af/ffffff?text=BD-03", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "BD-04", category: "birthday", orientation: "landscape", title: "Sweet Cake & Balloons Collage", image: "https://placehold.co/594x420/2563eb/ffffff?text=BD-04", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "BD-05", category: "birthday", orientation: "portrait", title: "Birthday Wishes Classic", image: "https://placehold.co/420x594/1e3a8a/ffffff?text=BD-05", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "BD-06", category: "birthday", orientation: "landscape", title: "Joyful Milestone Panorama", image: "https://placehold.co/594x420/1d4ed8/ffffff?text=BD-06", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+
+      // Kids Photo Frame (6)
+      { code: "KD-01", category: "kids", orientation: "portrait", title: "Little Star Kids Portrait", image: "https://placehold.co/420x594/6d28d9/ffffff?text=KD-01", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "KD-02", category: "kids", orientation: "landscape", title: "Playful Moments Landscape", image: "https://placehold.co/594x420/7c3aed/ffffff?text=KD-02", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "KD-03", category: "kids", orientation: "portrait", title: "Pastel Cloud & Rainbow Frame", image: "https://placehold.co/420x594/5b21b6/ffffff?text=KD-03", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "KD-04", category: "kids", orientation: "landscape", title: "Storybook Childhood Collage", image: "https://placehold.co/594x420/8b5cf6/ffffff?text=KD-04", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "KD-05", category: "kids", orientation: "portrait", title: "First Year Milestone Frame", image: "https://placehold.co/420x594/6d28d9/ffffff?text=KD-05", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "KD-06", category: "kids", orientation: "landscape", title: "Happy Kiddo Adventure", image: "https://placehold.co/594x420/7c3aed/ffffff?text=KD-06", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+
+      // Wedding Photo Frame (6)
+      { code: "WD-01", category: "wedding", orientation: "portrait", title: "Royal Bridal Portrait", image: "https://placehold.co/420x594/92400e/ffffff?text=WD-01", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "WD-02", category: "wedding", orientation: "landscape", title: "Golden Floral Landscape", image: "https://placehold.co/594x420/b45309/ffffff?text=WD-02", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "WD-03", category: "wedding", orientation: "portrait", title: "Classic Ivory & Gold Frame", image: "https://placehold.co/420x594/78350f/ffffff?text=WD-03", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "WD-04", category: "wedding", orientation: "landscape", title: "Forever Together Couple Frame", image: "https://placehold.co/594x420/d97706/ffffff?text=WD-04", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "WD-05", category: "wedding", orientation: "portrait", title: "Elegant Rose Keepsake", image: "https://placehold.co/420x594/92400e/ffffff?text=WD-05", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "WD-06", category: "wedding", orientation: "landscape", title: "Grand Wedding Memories", image: "https://placehold.co/594x420/b45309/ffffff?text=WD-06", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+
+      // Moonlight Photo Frame (6)
+      { code: "ML-01", category: "moonlight", orientation: "portrait", title: "Midnight Glow Portrait", image: "https://placehold.co/420x594/0f172a/e2e8f0?text=ML-01", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "ML-02", category: "moonlight", orientation: "landscape", title: "Starlit Horizon Landscape", image: "https://placehold.co/594x420/1e293b/e2e8f0?text=ML-02", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "ML-03", category: "moonlight", orientation: "portrait", title: "Crescent Moon Dream Frame", image: "https://placehold.co/420x594/172554/e2e8f0?text=ML-03", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "ML-04", category: "moonlight", orientation: "landscape", title: "Silver Night Sky Collage", image: "https://placehold.co/594x420/1e1b4b/e2e8f0?text=ML-04", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "ML-05", category: "moonlight", orientation: "portrait", title: "Celestial Calm Portrait", image: "https://placehold.co/420x594/0f172a/e2e8f0?text=ML-05", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "ML-06", category: "moonlight", orientation: "landscape", title: "Quiet Evening Panorama", image: "https://placehold.co/594x420/1e293b/e2e8f0?text=ML-06", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+
+      // Friendship Photo Frame (6)
+      { code: "FR-01", category: "friendship", orientation: "portrait", title: "Best Friends Portrait", image: "https://placehold.co/420x594/065f46/ffffff?text=FR-01", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "FR-02", category: "friendship", orientation: "landscape", title: "Squad Collage Landscape", image: "https://placehold.co/594x420/047857/ffffff?text=FR-02", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "FR-03", category: "friendship", orientation: "portrait", title: "Terracotta & Sage Bond Frame", image: "https://placehold.co/420x594/064e3b/ffffff?text=FR-03", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "FR-04", category: "friendship", orientation: "landscape", title: "Unforgettable Trip Memories", image: "https://placehold.co/594x420/059669/ffffff?text=FR-04", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "FR-05", category: "friendship", orientation: "portrait", title: "True Friends Forever Frame", image: "https://placehold.co/420x594/065f46/ffffff?text=FR-05", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "FR-06", category: "friendship", orientation: "landscape", title: "Group Laughs Wide Frame", image: "https://placehold.co/594x420/047857/ffffff?text=FR-06", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+
+      // Death Photo Frame (6)
+      { code: "DT-01", category: "death", orientation: "portrait", title: "In Loving Memory Portrait", image: "https://placehold.co/420x594/334155/f8fafc?text=DT-01", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "DT-02", category: "death", orientation: "landscape", title: "Eternal Tribute Landscape", image: "https://placehold.co/594x420/475569/f8fafc?text=DT-02", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "DT-03", category: "death", orientation: "portrait", title: "Peaceful Lily Remembrance", image: "https://placehold.co/420x594/1e293b/f8fafc?text=DT-03", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "DT-04", category: "death", orientation: "landscape", title: "Always in Our Hearts Frame", image: "https://placehold.co/594x420/64748b/f8fafc?text=DT-04", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "DT-05", category: "death", orientation: "portrait", title: "Serene Tribute Keepsake", image: "https://placehold.co/420x594/334155/f8fafc?text=DT-05", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "DT-06", category: "death", orientation: "landscape", title: "Fond Memories Memorial", image: "https://placehold.co/594x420/475569/f8fafc?text=DT-06", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" }
+    ];
+If you want to customize any of the titles or make more of them Portrait vs. Landscape for a specific category, just let me know!
+
+Make image size a little bit big and when ever I click back button in category section it closes the whole website it should go back to home.
+
+I have updated your index.html file with both fixes:
+
+Larger Image Size:
+
+Increased category cover card thumbnails from 220px to 265px tall with wider minimum card widths (310px).
+
+Increased individual frame card preview boxes from 280px to 345px tall with wider card columns (300px) and reduced inner padding (12px) so your A4 frame designs appear noticeably bigger and clearer.
+
+Back Button Returns to Home:
+
+Explicitly set type="button" on the ← Back to All Categories button so it never triggers unintended form/navigation behavior, added goBackToHome(event) with preventDefault() and stopPropagation(), and synced URL hash state cleanly so clicking ← Back to All Categories (or clicking PG STUDIO in the header) switches back to the Home categories view. (Note: On mobile/web browsers, if a page was opened as the very first tab in history and you press the browser's system back button when no history entries exist, the browser itself may close that tab—using the on-page ← Back to All Categories button now stays inside the site and returns to Home.)
+
+Add donate us button with 100, 200,300,500,1000,2000 payment links of cashfree.
+
+I have updated your index.html file with a Donate Us button in both the top navigation bar and the footer.
+
+What Was Added
+Donate Us Button: Clicking Donate Us opens a clean popup card displaying ₹100, ₹200, ₹300, ₹500, ₹1000, and ₹2000 buttons.
+
+Cashfree Links Setup: Each amount button opens its own Cashfree payment URL in a new tab.
+
+How to Add Your 6 Cashfree Donation Links
+In index.html, find the donationTiers list (around line 298) and replace the placeholder URLs with your 6 fixed-amount Cashfree Payment Links / Payment Forms:
+
+JavaScript
+    const donationTiers = [
+      { amount: 100,  label: "₹100",  link: "https://payments.cashfree.com/forms/pgstudio-100" },
+      { amount: 200,  label: "₹200",  link: "https://payments.cashfree.com/forms/pgstudio-200" },
+      { amount: 300,  label: "₹300",  link: "https://payments.cashfree.com/forms/pgstudio-300" },
+      { amount: 500,  label: "₹500",  link: "https://payments.cashfree.com/forms/pgstudio-500" },
+      { amount: 1000, label: "₹1000", link: "https://payments.cashfree.com/forms/pgstudio-1000" },
+      { amount: 2000, label: "₹2000", link: "https://payments.cashfree.com/forms/pgstudio-2000" }
+    ];
+Give me the html file.
+
+Your HTML file is ready
+[file-tag: code-generated-file-index.html]
+
+It includes the Donate Us modal with the 6 Cashfree payment tiers (₹100 to ₹2000), all 36 frame slots across your 6 categories, the larger A4 preview cards, and the fixed Back to All Categories navigation.
+
+From PG photo studio
+RENAME IT INTO KJ PHOTO STUDIO AND REMOVE DONATE BUTTON, VERTICAL AND HORIZONTAL VIEW, AND CONTACT US BUTTON SHOULD SHOW MY NAME AND EMAIL ID AND MOBILE NUMBER ADD DEMO NAME, EMAIL ID AND NUMBER.
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+Here is what was updated in index.html:
+
+Renamed to KJ PHOTO STUDIO: Updated the page title, header, hero banner, footer, WhatsApp share messages, and default Cashfree link URLs.
+
+Removed Donate Us: Removed the Donate Us button, modal, and Cashfree donation tiers from both the header and footer.
+
+Removed Vertical/Horizontal View Filters: Removed the A4 Portrait/Landscape filter buttons and orientation badges so all designs in a category display together cleanly.
+
+Added Contact Us Button & Modal: Added a Contact Us button in the header and footer that opens a popup showing demo details:
+
+Name: Uttam Kumar Jena (Demo Name)
+
+Email ID: kjphotostudio.demo@gmail.com
+
+Mobile Number: +91 98765 43210
+
+You can edit those three values directly inside the <div id="contactModal"> section of index.html whenever you're ready to put in your final email and phone number.
+
+ALSO REMOVE ORDER NOW BUTTON
+
+Python
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KJ PHOTO STUDIO — Custom A4 Photo Frame Catalog</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #16a34a;
+      --contact-btn: #0284c7;
       --border: #e2e8f0;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
@@ -56,27 +1008,13 @@
       padding: 9px 16px;
       border-radius: 8px;
       font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .header-contact:hover { opacity: 0.9; }
-    .header-donate {
-      background: var(--donate-btn);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .header-donate:hover { opacity: 0.92; }
+    .header-contact:hover { opacity: 0.92; }
     .header-wa {
       background: var(--accent);
       color: #fff;
@@ -174,17 +1112,6 @@
       font-size: 0.9rem;
     }
     .back-btn:hover { background: #f1f5f9; }
-    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-btn {
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .section-title { font-size: 1.5rem; margin-bottom: 18px; color: var(--primary); }
 
@@ -231,7 +1158,6 @@
       background: var(--primary-light);
       color: var(--primary);
     }
-    .badge.landscape { background: #fef3c7; color: #92400e; }
     .frame-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
     .frame-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
     .card-actions {
@@ -240,18 +1166,6 @@
       flex-direction: column;
       gap: 8px;
     }
-    .order-btn {
-      display: block;
-      text-align: center;
-      background: var(--order-btn);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-    .order-btn:hover { opacity: 0.92; }
     .share-btn {
       display: block;
       text-align: center;
@@ -259,15 +1173,15 @@
       color: var(--accent);
       border: 1px solid #bbf7d0;
       text-decoration: none;
-      padding: 8px;
+      padding: 10px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
     }
     .share-btn:hover { background: #dcfce7; }
 
-    /* Shared Modal Styles (Donate & Contact) */
-    .modal-overlay {
+    /* Contact Us Modal */
+    .contact-modal {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.75);
@@ -277,17 +1191,17 @@
       padding: 20px;
       z-index: 110;
     }
-    .modal-box {
+    .contact-box {
       background: var(--surface);
       border-radius: 16px;
-      max-width: 460px;
+      max-width: 440px;
       width: 100%;
-      padding: 26px 24px;
+      padding: 28px 24px;
       position: relative;
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
-      text-align: center;
+      text-align: left;
     }
-    .modal-close {
+    .contact-close {
       position: absolute;
       top: 14px;
       right: 18px;
@@ -298,88 +1212,44 @@
       cursor: pointer;
       line-height: 1;
     }
-    .modal-box h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 6px; }
-    .modal-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
-
-    /* Donate Grid */
-    .donate-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+    .contact-box h3 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      text-align: center;
     }
-    .donate-amt {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 8px;
+    .contact-box .contact-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .contact-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      border: 2px solid #fed7aa;
-      background: #fff7ed;
-      color: #c2410c;
-      font-weight: 800;
-      font-size: 1.05rem;
-      text-decoration: none;
-      transition: all 0.2s;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
-    .donate-amt:hover {
-      background: var(--donate-btn);
-      border-color: var(--donate-btn);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-    .donate-note { font-size: 0.78rem; color: var(--muted); }
-
-    /* Contact Us Form */
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: left;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 5px;
-    }
-    .form-group input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .form-group input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
-    }
-    .contact-submit-btn {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+    .contact-label {
+      font-size: 0.75rem;
       font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 3px;
     }
-    .contact-submit-btn:hover { opacity: 0.94; }
-    .contact-success {
-      padding: 16px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      color: #166534;
-      font-size: 0.92rem;
+    .contact-value {
+      font-size: 0.98rem;
       font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
     }
+    .contact-value a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .contact-value a:hover { text-decoration: underline; }
 
     /* Lightbox */
     .lightbox {
@@ -411,17 +1281,16 @@
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
-    .footer-btn-link {
+    .footer-contact-link {
+      color: var(--contact-btn);
       font-weight: 700;
       text-decoration: underline;
       cursor: pointer;
       background: none;
       border: none;
       font-size: 0.85rem;
-      margin-left: 10px;
+      margin-left: 8px;
     }
-    .footer-donate-link { color: var(--donate-btn); }
-    .footer-contact-link { color: var(--primary); }
   </style>
 </head>
 <body>
@@ -429,12 +1298,11 @@
   <header>
     <div class="nav-wrap">
       <div class="brand" onclick="showHome()" style="cursor:pointer;">
-        <h1>PG STUDIO</h1>
+        <h1>KJ PHOTO STUDIO</h1>
         <p>Custom A4 Photo Frames, Gifts &amp; Instant Printing</p>
       </div>
       <div class="header-actions">
         <button type="button" class="header-contact" onclick="openContactModal()">Contact Us</button>
-        <button type="button" class="header-donate" onclick="openDonateModal()">Donate Us</button>
         <a class="header-wa" id="topShareBtn" href="#" target="_blank">Share on WhatsApp</a>
       </div>
     </div>
@@ -444,8 +1312,8 @@
     <!-- HOME VIEW: 6 CATEGORIES -->
     <section id="homeView">
       <div class="hero">
-        <h2>PG STUDIO — A4 Photo Frame Catalog</h2>
-        <p>Select any category below to view Portrait &amp; Landscape frame templates ready for printing.</p>
+        <h2>KJ PHOTO STUDIO — A4 Photo Frame Catalog</h2>
+        <p>Select any category below to browse our custom A4 photo frame templates ready for printing.</p>
       </div>
       <div class="category-grid" id="categoryGrid"></div>
     </section>
@@ -454,11 +1322,6 @@
     <section id="categoryView" class="hidden">
       <div class="topbar-controls">
         <button type="button" class="back-btn" onclick="goBackToHome(event)">← Back to All Categories</button>
-        <div class="filter-group">
-          <button type="button" class="filter-btn active" onclick="setOrientation('all', this)">All A4 Designs</button>
-          <button type="button" class="filter-btn" onclick="setOrientation('portrait', this)">A4 Portrait (Vertical)</button>
-          <button type="button" class="filter-btn" onclick="setOrientation('landscape', this)">A4 Landscape (Horizontal)</button>
-        </div>
       </div>
       <h2 class="section-title" id="categoryHeading">Category Designs</h2>
       <div class="frames-grid" id="framesGrid"></div>
@@ -466,42 +1329,23 @@
   </main>
 
   <!-- CONTACT US MODAL -->
-  <div id="contactModal" class="modal-overlay hidden" onclick="closeModalOnBackdrop(event, 'contactModal')">
-    <div class="modal-box">
-      <button type="button" class="modal-close" onclick="closeContactModal()">&times;</button>
+  <div id="contactModal" class="contact-modal hidden" onclick="closeContactOnBackdrop(event)">
+    <div class="contact-box">
+      <button type="button" class="contact-close" onclick="closeContactModal()">&times;</button>
       <h3>Contact Us</h3>
-      <p>Enter your details below and we will get back to you shortly.</p>
-
-      <form id="contactForm" class="contact-form" onsubmit="handleContactSubmit(event)">
-        <div class="form-group">
-          <label for="contactName">Name</label>
-          <input type="text" id="contactName" name="name" placeholder="Enter your full name" required />
-        </div>
-        <div class="form-group">
-          <label for="contactEmail">Email ID</label>
-          <input type="email" id="contactEmail" name="email" placeholder="Enter your email address" required />
-        </div>
-        <div class="form-group">
-          <label for="contactMobile">Mobile Number</label>
-          <input type="tel" id="contactMobile" name="mobile" placeholder="Enter your 10-digit mobile number" pattern="[0-9]{10,13}" required />
-        </div>
-        <button type="submit" class="contact-submit-btn">Submit Details</button>
-      </form>
-
-      <div id="contactSuccess" class="contact-success hidden">
-        Thank you! Your details have been submitted successfully. We will contact you soon.
+      <p class="contact-sub">Reach out to KJ PHOTO STUDIO for custom orders &amp; inquiries.</p>
+      <div class="contact-item">
+        <div class="contact-label">Name</div>
+        <div class="contact-value">Uttam Kumar Jena (Demo Name)</div>
       </div>
-    </div>
-  </div>
-
-  <!-- DONATE US MODAL -->
-  <div id="donateModal" class="modal-overlay hidden" onclick="closeModalOnBackdrop(event, 'donateModal')">
-    <div class="modal-box">
-      <button type="button" class="modal-close" onclick="closeDonateModal()">&times;</button>
-      <h3>Support PG STUDIO</h3>
-      <p>Select an amount below to contribute securely via Cashfree.</p>
-      <div class="donate-grid" id="donateGrid"></div>
-      <div class="donate-note">Secured by Cashfree Payments • UPI, Cards &amp; Net Banking</div>
+      <div class="contact-item">
+        <div class="contact-label">Email ID</div>
+        <div class="contact-value"><a href="mailto:kjphotostudio.demo@gmail.com">kjphotostudio.demo@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Mobile Number</div>
+        <div class="contact-value"><a href="tel:+919876543210">+91 98765 43210</a></div>
+      </div>
     </div>
   </div>
 
@@ -512,26 +1356,12 @@
   </div>
 
   <footer>
-    PG STUDIO • Custom A4 Portrait &amp; Landscape Photo Frames
-    <button type="button" class="footer-btn-link footer-contact-link" onclick="openContactModal()">Contact Us</button>
-    <button type="button" class="footer-btn-link footer-donate-link" onclick="openDonateModal()">Donate Us</button>
+    KJ PHOTO STUDIO • Custom A4 Photo Frames
+    <button type="button" class="footer-contact-link" onclick="openContactModal()">Contact Us</button>
   </footer>
 
   <script>
-    // 1. DEFAULT CASHFREE PAYMENT LINK (Used if a frame doesn't have its own link)
-    const DEFAULT_CASHFREE_LINK = "https://payments.cashfree.com/forms/pgstudio";
-
-    // 2. CASHFREE DONATION LINKS (Replace each URL with your exact Cashfree Payment Link for that amount)
-    const donationTiers = [
-      { amount: 100,  label: "₹100",  link: "https://payments.cashfree.com/forms/pgstudio-100" },
-      { amount: 200,  label: "₹200",  link: "https://payments.cashfree.com/forms/pgstudio-200" },
-      { amount: 300,  label: "₹300",  link: "https://payments.cashfree.com/forms/pgstudio-300" },
-      { amount: 500,  label: "₹500",  link: "https://payments.cashfree.com/forms/pgstudio-500" },
-      { amount: 1000, label: "₹1000", link: "https://payments.cashfree.com/forms/pgstudio-1000" },
-      { amount: 2000, label: "₹2000", link: "https://payments.cashfree.com/forms/pgstudio-2000" }
-    ];
-
-    // 3. YOUR 6 CATEGORIES (Save your 6 cover images in the "images/" folder with these exact filenames)
+    // 1. YOUR 6 CATEGORIES (Save your 6 cover images in the "images/" folder with these exact filenames)
     const categories = [
       {
         id: "birthday",
@@ -571,81 +1401,66 @@
       }
     ];
 
-    // 4. YOUR FRAME TEMPLATES (6 per category)
+    // 2. YOUR FRAME TEMPLATES (6 per category)
     const frames = [
       // Birthday Photo Frame (6)
-      { code: "BD-01", category: "birthday", orientation: "portrait", title: "Festive Birthday Portrait", image: "images/BD-01.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "BD-02", category: "birthday", orientation: "landscape", title: "Party Memories Landscape", image: "images/BD-02.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "BD-03", category: "birthday", orientation: "portrait", title: "Golden Celebration Frame", image: "images/BD-03.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "BD-04", category: "birthday", orientation: "landscape", title: "Sweet Cake & Balloons Collage", image: "images/BD-04.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "BD-05", category: "birthday", orientation: "portrait", title: "Birthday Wishes Classic", image: "images/BD-05.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "BD-06", category: "birthday", orientation: "landscape", title: "Joyful Milestone Panorama", image: "images/BD-06.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "BD-01", category: "birthday", title: "Festive Birthday Frame", image: "images/BD-01.png" },
+      { code: "BD-02", category: "birthday", title: "Party Memories Frame", image: "images/BD-02.png" },
+      { code: "BD-03", category: "birthday", title: "Golden Celebration Frame", image: "images/BD-03.png" },
+      { code: "BD-04", category: "birthday", title: "Sweet Cake & Balloons Collage", image: "images/BD-04.png" },
+      { code: "BD-05", category: "birthday", title: "Birthday Wishes Classic", image: "images/BD-05.png" },
+      { code: "BD-06", category: "birthday", title: "Joyful Milestone Frame", image: "images/BD-06.png" },
 
       // Kids Photo Frame (6)
-      { code: "KD-01", category: "kids", orientation: "portrait", title: "Little Star Kids Portrait", image: "images/KD-01.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "KD-02", category: "kids", orientation: "landscape", title: "Playful Moments Landscape", image: "images/KD-02.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "KD-03", category: "kids", orientation: "portrait", title: "Pastel Cloud & Rainbow Frame", image: "images/KD-03.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "KD-04", category: "kids", orientation: "landscape", title: "Storybook Childhood Collage", image: "images/KD-04.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "KD-05", category: "kids", orientation: "portrait", title: "First Year Milestone Frame", image: "images/KD-05.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "KD-06", category: "kids", orientation: "landscape", title: "Happy Kiddo Adventure", image: "images/KD-06.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "KD-01", category: "kids", title: "Little Star Kids Frame", image: "images/KD-01.png" },
+      { code: "KD-02", category: "kids", title: "Playful Moments Frame", image: "images/KD-02.png" },
+      { code: "KD-03", category: "kids", title: "Pastel Cloud & Rainbow Frame", image: "images/KD-03.png" },
+      { code: "KD-04", category: "kids", title: "Storybook Childhood Collage", image: "images/KD-04.png" },
+      { code: "KD-05", category: "kids", title: "First Year Milestone Frame", image: "images/KD-05.png" },
+      { code: "KD-06", category: "kids", title: "Happy Kiddo Adventure", image: "images/KD-06.png" },
 
       // Wedding Photo Frame (6)
-      { code: "WD-01", category: "wedding", orientation: "portrait", title: "Royal Bridal Portrait", image: "images/WD-01.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "WD-02", category: "wedding", orientation: "landscape", title: "Golden Floral Landscape", image: "images/WD-02.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "WD-03", category: "wedding", orientation: "portrait", title: "Classic Ivory & Gold Frame", image: "images/WD-03.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "WD-04", category: "wedding", orientation: "landscape", title: "Forever Together Couple Frame", image: "images/WD-04.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "WD-05", category: "wedding", orientation: "portrait", title: "Elegant Rose Keepsake", image: "images/WD-05.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "WD-06", category: "wedding", orientation: "landscape", title: "Grand Wedding Memories", image: "images/WD-06.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "WD-01", category: "wedding", title: "Royal Bridal Frame", image: "images/WD-01.png" },
+      { code: "WD-02", category: "wedding", title: "Golden Floral Frame", image: "images/WD-02.png" },
+      { code: "WD-03", category: "wedding", title: "Classic Ivory & Gold Frame", image: "images/WD-03.png" },
+      { code: "WD-04", category: "wedding", title: "Forever Together Couple Frame", image: "images/WD-04.png" },
+      { code: "WD-05", category: "wedding", title: "Elegant Rose Keepsake", image: "images/WD-05.png" },
+      { code: "WD-06", category: "wedding", title: "Grand Wedding Memories", image: "images/WD-06.png" },
 
       // Moonlight Photo Frame (6)
-      { code: "ML-01", category: "moonlight", orientation: "portrait", title: "Midnight Glow Portrait", image: "images/ML-01.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "ML-02", category: "moonlight", orientation: "landscape", title: "Starlit Horizon Landscape", image: "images/ML-02.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "ML-03", category: "moonlight", orientation: "portrait", title: "Crescent Moon Dream Frame", image: "images/ML-03.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "ML-04", category: "moonlight", orientation: "landscape", title: "Silver Night Sky Collage", image: "images/ML-04.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "ML-05", category: "moonlight", orientation: "portrait", title: "Celestial Calm Portrait", image: "images/ML-05.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "ML-06", category: "moonlight", orientation: "landscape", title: "Quiet Evening Panorama", image: "images/ML-06.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "ML-01", category: "moonlight", title: "Midnight Glow Frame", image: "images/ML-01.png" },
+      { code: "ML-02", category: "moonlight", title: "Starlit Horizon Frame", image: "images/ML-02.png" },
+      { code: "ML-03", category: "moonlight", title: "Crescent Moon Dream Frame", image: "images/ML-03.png" },
+      { code: "ML-04", category: "moonlight", title: "Silver Night Sky Collage", image: "images/ML-04.png" },
+      { code: "ML-05", category: "moonlight", title: "Celestial Calm Frame", image: "images/ML-05.png" },
+      { code: "ML-06", category: "moonlight", title: "Quiet Evening Frame", image: "images/ML-06.png" },
 
       // Friendship Photo Frame (6)
-      { code: "FR-01", category: "friendship", orientation: "portrait", title: "Best Friends Portrait", image: "images/FR-01.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "FR-02", category: "friendship", orientation: "landscape", title: "Squad Collage Landscape", image: "images/FR-02.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "FR-03", category: "friendship", orientation: "portrait", title: "Terracotta & Sage Bond Frame", image: "images/FR-03.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "FR-04", category: "friendship", orientation: "landscape", title: "Unforgettable Trip Memories", image: "images/FR-04.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "FR-05", category: "friendship", orientation: "portrait", title: "True Friends Forever Frame", image: "images/FR-05.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "FR-06", category: "friendship", orientation: "landscape", title: "Group Laughs Wide Frame", image: "images/FR-06.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
+      { code: "FR-01", category: "friendship", title: "Best Friends Frame", image: "images/FR-01.png" },
+      { code: "FR-02", category: "friendship", title: "Squad Collage Frame", image: "images/FR-02.png" },
+      { code: "FR-03", category: "friendship", title: "Terracotta & Sage Bond Frame", image: "images/FR-03.png" },
+      { code: "FR-04", category: "friendship", title: "Unforgettable Trip Memories", image: "images/FR-04.png" },
+      { code: "FR-05", category: "friendship", title: "True Friends Forever Frame", image: "images/FR-05.png" },
+      { code: "FR-06", category: "friendship", title: "Group Laughs Frame", image: "images/FR-06.png" },
 
       // Death Photo Frame (6)
-      { code: "DT-01", category: "death", orientation: "portrait", title: "In Loving Memory Portrait", image: "images/DT-01.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "DT-02", category: "death", orientation: "landscape", title: "Eternal Tribute Landscape", image: "images/DT-02.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "DT-03", category: "death", orientation: "portrait", title: "Peaceful Lily Remembrance", image: "images/DT-03.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "DT-04", category: "death", orientation: "landscape", title: "Always in Our Hearts Frame", image: "images/DT-04.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "DT-05", category: "death", orientation: "portrait", title: "Serene Tribute Keepsake", image: "images/DT-05.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" },
-      { code: "DT-06", category: "death", orientation: "landscape", title: "Fond Memories Memorial", image: "images/DT-06.png", cashfreeLink: "https://payments.cashfree.com/forms/pgstudio" }
+      { code: "DT-01", category: "death", title: "In Loving Memory Frame", image: "images/DT-01.png" },
+      { code: "DT-02", category: "death", title: "Eternal Tribute Frame", image: "images/DT-02.png" },
+      { code: "DT-03", category: "death", title: "Peaceful Lily Remembrance", image: "images/DT-03.png" },
+      { code: "DT-04", category: "death", title: "Always in Our Hearts Frame", image: "images/DT-04.png" },
+      { code: "DT-05", category: "death", title: "Serene Tribute Keepsake", image: "images/DT-05.png" },
+      { code: "DT-06", category: "death", title: "Fond Memories Memorial", image: "images/DT-06.png" }
     ];
 
     let activeCategory = null;
-    let activeOrientation = "all";
 
     function updateTopShareLink() {
       const siteUrl = window.location.href;
-      const shareText = encodeURIComponent(`Check out PG STUDIO's Custom A4 Photo Frame Catalog: ${siteUrl}`);
+      const shareText = encodeURIComponent(`Check out KJ PHOTO STUDIO's Custom A4 Photo Frame Catalog: ${siteUrl}`);
       document.getElementById("topShareBtn").href = `https://api.whatsapp.com/send?text=${shareText}`;
     }
 
-    function renderDonateOptions() {
-      const grid = document.getElementById("donateGrid");
-      grid.innerHTML = "";
-      donationTiers.forEach(tier => {
-        grid.innerHTML += `
-          <a class="donate-amt" href="${tier.link}" target="_blank" rel="noopener">${tier.label}</a>
-        `;
-      });
-    }
-
-    // Modal Helpers
     function openContactModal() {
-      document.getElementById("contactForm").reset();
-      document.getElementById("contactForm").classList.remove("hidden");
-      document.getElementById("contactSuccess").classList.add("hidden");
       document.getElementById("contactModal").classList.remove("hidden");
     }
 
@@ -653,24 +1468,9 @@
       document.getElementById("contactModal").classList.add("hidden");
     }
 
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      // Shows confirmation message inside the popup
-      document.getElementById("contactForm").classList.add("hidden");
-      document.getElementById("contactSuccess").classList.remove("hidden");
-    }
-
-    function openDonateModal() {
-      document.getElementById("donateModal").classList.remove("hidden");
-    }
-
-    function closeDonateModal() {
-      document.getElementById("donateModal").classList.add("hidden");
-    }
-
-    function closeModalOnBackdrop(event, modalId) {
-      if (event.target.id === modalId) {
-        document.getElementById(modalId).classList.add("hidden");
+    function closeContactOnBackdrop(event) {
+      if (event.target.id === "contactModal") {
+        closeContactModal();
       }
     }
 
@@ -697,8 +1497,6 @@
 
     function openCategory(catId, pushState = true) {
       activeCategory = catId;
-      activeOrientation = "all";
-      document.querySelectorAll(".filter-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
       const catObj = categories.find(c => c.id === catId);
       document.getElementById("categoryHeading").textContent = catObj.title + " — A4 Templates";
       document.getElementById("homeView").classList.add("hidden");
@@ -736,32 +1534,20 @@
       }
     });
 
-    function setOrientation(type, btn) {
-      activeOrientation = type;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderFrames();
-    }
-
     function renderFrames() {
       const grid = document.getElementById("framesGrid");
       grid.innerHTML = "";
-      const filtered = frames.filter(f =>
-        f.category === activeCategory &&
-        (activeOrientation === "all" || f.orientation === activeOrientation)
-      );
+      const filtered = frames.filter(f => f.category === activeCategory);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color:#64748b;">No frames in this orientation yet.</p>`;
+        grid.innerHTML = `<p style="color:#64748b;">No frames in this category yet.</p>`;
         return;
       }
 
       const siteUrl = window.location.href;
 
       filtered.forEach(f => {
-        const label = f.orientation === "portrait" ? "A4 Portrait" : "A4 Landscape";
-        const orderUrl = f.cashfreeLink || DEFAULT_CASHFREE_LINK;
-        const shareMsg = encodeURIComponent(`Look at this A4 Photo Frame from PG STUDIO: ${f.title} (Code: ${f.code}) - ${siteUrl}`);
+        const shareMsg = encodeURIComponent(`Look at this A4 Photo Frame from KJ PHOTO STUDIO: ${f.title} (Code: ${f.code}) - ${siteUrl}`);
         const shareUrl = `https://api.whatsapp.com/send?text=${shareMsg}`;
 
         grid.innerHTML += `
@@ -770,11 +1556,10 @@
               <img src="${f.image}" alt="${f.title}" loading="lazy" />
             </div>
             <div class="frame-info">
-              <span class="badge ${f.orientation}">${label} • Code: ${f.code}</span>
+              <span class="badge">Code: ${f.code}</span>
               <div class="frame-title">${f.title}</div>
               <div class="frame-sub">A4 Print Ready • Tap image to zoom</div>
               <div class="card-actions">
-                <a class="order-btn" href="${orderUrl}" target="_blank">Order Now</a>
                 <a class="share-btn" href="${shareUrl}" target="_blank">Share on WhatsApp</a>
               </div>
             </div>
@@ -792,7 +1577,660 @@
     }
 
     updateTopShareLink();
-    renderDonateOptions();
+    renderHome();
+  </script>
+</body>
+</html>
+"""
+
+with open("index-v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index-v2.html updated without Order Now button")
+
+Code output
+index-v2.html updated without Order Now button
+
+Your HTML file is ready
+
+HTML icon
+index-v2
+ HTML 
+I have removed the Order Now button, its CSS styles, and the Cashfree payment links from all frame cards in index-v2.html. Each frame card now shows only the Share on WhatsApp button alongside the larger zoomable A4 preview and frame code.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KJ PHOTO STUDIO — Custom A4 Photo Frame Catalog</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #16a34a;
+      --contact-btn: #0284c7;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.3rem; color: var(--primary); font-weight: 800; letter-spacing: 0.02em; }
+    .brand p { font-size: 0.84rem; color: var(--muted); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-contact {
+      background: var(--contact-btn);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-contact:hover { opacity: 0.92; }
+    .header-wa {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-wa:hover { opacity: 0.92; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 36px 24px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    .hero p { opacity: 0.92; max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+
+    /* 6 Category Cards Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .cat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12); }
+    .cat-thumb {
+      height: 265px;
+      background: #e2e8f0;
+      overflow: hidden;
+      position: relative;
+    }
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .cat-card:hover .cat-thumb img { transform: scale(1.04); }
+    .cat-count {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .cat-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+    .cat-body h3 { font-size: 1.15rem; margin-bottom: 5px; color: var(--text); }
+    .cat-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .cat-link { margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.9rem; }
+
+    /* Category Detail View */
+    .hidden { display: none !important; }
+    .topbar-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .back-btn:hover { background: #f1f5f9; }
+
+    .section-title { font-size: 1.5rem; margin-bottom: 18px; color: var(--primary); }
+
+    /* Frames Grid — Larger Cards & Bigger Frame Previews */
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .frame-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .frame-preview {
+      height: 345px;
+      background: #eef2f6;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .frame-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+    }
+    .frame-info { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .frame-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .frame-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .share-btn {
+      display: block;
+      text-align: center;
+      background: #f0fdf4;
+      color: var(--accent);
+      border: 1px solid #bbf7d0;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .share-btn:hover { background: #dcfce7; }
+
+    /* Contact Us Modal */
+    .contact-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 110;
+    }
+    .contact-box {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px 24px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      text-align: left;
+    }
+    .contact-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+    .contact-box h3 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .contact-box .contact-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .contact-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .contact-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .contact-value a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .contact-value a:hover { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox img { max-width: 92vw; max-height: 86vh; border: 6px solid #fff; border-radius: 6px; }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .footer-contact-link {
+      color: var(--contact-btn);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.85rem;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="showHome()" style="cursor:pointer;">
+        <h1>KJ PHOTO STUDIO</h1>
+        <p>Custom A4 Photo Frames, Gifts &amp; Instant Printing</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="header-contact" onclick="openContactModal()">Contact Us</button>
+        <a class="header-wa" id="topShareBtn" href="#" target="_blank">Share on WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW: 6 CATEGORIES -->
+    <section id="homeView">
+      <div class="hero">
+        <h2>KJ PHOTO STUDIO — A4 Photo Frame Catalog</h2>
+        <p>Select any category below to browse our custom A4 photo frame templates ready for printing.</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <!-- CATEGORY DETAIL VIEW -->
+    <section id="categoryView" class="hidden">
+      <div class="topbar-controls">
+        <button type="button" class="back-btn" onclick="goBackToHome(event)">← Back to All Categories</button>
+      </div>
+      <h2 class="section-title" id="categoryHeading">Category Designs</h2>
+      <div class="frames-grid" id="framesGrid"></div>
+    </section>
+  </main>
+
+  <!-- CONTACT US MODAL -->
+  <div id="contactModal" class="contact-modal hidden" onclick="closeContactOnBackdrop(event)">
+    <div class="contact-box">
+      <button type="button" class="contact-close" onclick="closeContactModal()">&times;</button>
+      <h3>Contact Us</h3>
+      <p class="contact-sub">Reach out to KJ PHOTO STUDIO for custom orders &amp; inquiries.</p>
+      <div class="contact-item">
+        <div class="contact-label">Name</div>
+        <div class="contact-value">Uttam Kumar Jena (Demo Name)</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Email ID</div>
+        <div class="contact-value"><a href="mailto:kjphotostudio.demo@gmail.com">kjphotostudio.demo@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Mobile Number</div>
+        <div class="contact-value"><a href="tel:+919876543210">+91 98765 43210</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZOOM POPUP -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="Full Frame Preview" />
+  </div>
+
+  <footer>
+    KJ PHOTO STUDIO • Custom A4 Photo Frames
+    <button type="button" class="footer-contact-link" onclick="openContactModal()">Contact Us</button>
+  </footer>
+
+  <script>
+    // 1. YOUR 6 CATEGORIES (Save your 6 cover images in the "images/" folder with these exact filenames)
+    const categories = [
+      {
+        id: "birthday",
+        title: "Birthday Photo Frame",
+        desc: "Celebration, cake, balloon & birthday collage A4 frames",
+        cover: "images/cover-birthday.png"
+      },
+      {
+        id: "kids",
+        title: "Kids Photo Frame",
+        desc: "Playful baby, childhood & milestone A4 frame designs",
+        cover: "images/cover-kids.png"
+      },
+      {
+        id: "wedding",
+        title: "Wedding Photo Frame",
+        desc: "Classic gold, floral & bridal couple A4 frames",
+        cover: "images/cover-wedding.png"
+      },
+      {
+        id: "moonlight",
+        title: "Moonlight Photo Frame",
+        desc: "Dreamy night-sky, romantic & serene A4 frame templates",
+        cover: "images/cover-moonlight.png"
+      },
+      {
+        id: "friendship",
+        title: "Friendship Photo Frame",
+        desc: "Group memories, best friends & modern collage frames",
+        cover: "images/cover-friendship.png"
+      },
+      {
+        id: "death",
+        title: "Death Photo Frame",
+        desc: "Respectful memorial, tribute & remembrance A4 frames",
+        cover: "images/cover-death.png"
+      }
+    ];
+
+    // 2. YOUR FRAME TEMPLATES (6 per category)
+    const frames = [
+      // Birthday Photo Frame (6)
+      { code: "BD-01", category: "birthday", title: "Festive Birthday Frame", image: "images/BD-01.png" },
+      { code: "BD-02", category: "birthday", title: "Party Memories Frame", image: "images/BD-02.png" },
+      { code: "BD-03", category: "birthday", title: "Golden Celebration Frame", image: "images/BD-03.png" },
+      { code: "BD-04", category: "birthday", title: "Sweet Cake & Balloons Collage", image: "images/BD-04.png" },
+      { code: "BD-05", category: "birthday", title: "Birthday Wishes Classic", image: "images/BD-05.png" },
+      { code: "BD-06", category: "birthday", title: "Joyful Milestone Frame", image: "images/BD-06.png" },
+
+      // Kids Photo Frame (6)
+      { code: "KD-01", category: "kids", title: "Little Star Kids Frame", image: "images/KD-01.png" },
+      { code: "KD-02", category: "kids", title: "Playful Moments Frame", image: "images/KD-02.png" },
+      { code: "KD-03", category: "kids", title: "Pastel Cloud & Rainbow Frame", image: "images/KD-03.png" },
+      { code: "KD-04", category: "kids", title: "Storybook Childhood Collage", image: "images/KD-04.png" },
+      { code: "KD-05", category: "kids", title: "First Year Milestone Frame", image: "images/KD-05.png" },
+      { code: "KD-06", category: "kids", title: "Happy Kiddo Adventure", image: "images/KD-06.png" },
+
+      // Wedding Photo Frame (6)
+      { code: "WD-01", category: "wedding", title: "Royal Bridal Frame", image: "images/WD-01.png" },
+      { code: "WD-02", category: "wedding", title: "Golden Floral Frame", image: "images/WD-02.png" },
+      { code: "WD-03", category: "wedding", title: "Classic Ivory & Gold Frame", image: "images/WD-03.png" },
+      { code: "WD-04", category: "wedding", title: "Forever Together Couple Frame", image: "images/WD-04.png" },
+      { code: "WD-05", category: "wedding", title: "Elegant Rose Keepsake", image: "images/WD-05.png" },
+      { code: "WD-06", category: "wedding", title: "Grand Wedding Memories", image: "images/WD-06.png" },
+
+      // Moonlight Photo Frame (6)
+      { code: "ML-01", category: "moonlight", title: "Midnight Glow Frame", image: "images/ML-01.png" },
+      { code: "ML-02", category: "moonlight", title: "Starlit Horizon Frame", image: "images/ML-02.png" },
+      { code: "ML-03", category: "moonlight", title: "Crescent Moon Dream Frame", image: "images/ML-03.png" },
+      { code: "ML-04", category: "moonlight", title: "Silver Night Sky Collage", image: "images/ML-04.png" },
+      { code: "ML-05", category: "moonlight", title: "Celestial Calm Frame", image: "images/ML-05.png" },
+      { code: "ML-06", category: "moonlight", title: "Quiet Evening Frame", image: "images/ML-06.png" },
+
+      // Friendship Photo Frame (6)
+      { code: "FR-01", category: "friendship", title: "Best Friends Frame", image: "images/FR-01.png" },
+      { code: "FR-02", category: "friendship", title: "Squad Collage Frame", image: "images/FR-02.png" },
+      { code: "FR-03", category: "friendship", title: "Terracotta & Sage Bond Frame", image: "images/FR-03.png" },
+      { code: "FR-04", category: "friendship", title: "Unforgettable Trip Memories", image: "images/FR-04.png" },
+      { code: "FR-05", category: "friendship", title: "True Friends Forever Frame", image: "images/FR-05.png" },
+      { code: "FR-06", category: "friendship", title: "Group Laughs Frame", image: "images/FR-06.png" },
+
+      // Death Photo Frame (6)
+      { code: "DT-01", category: "death", title: "In Loving Memory Frame", image: "images/DT-01.png" },
+      { code: "DT-02", category: "death", title: "Eternal Tribute Frame", image: "images/DT-02.png" },
+      { code: "DT-03", category: "death", title: "Peaceful Lily Remembrance", image: "images/DT-03.png" },
+      { code: "DT-04", category: "death", title: "Always in Our Hearts Frame", image: "images/DT-04.png" },
+      { code: "DT-05", category: "death", title: "Serene Tribute Keepsake", image: "images/DT-05.png" },
+      { code: "DT-06", category: "death", title: "Fond Memories Memorial", image: "images/DT-06.png" }
+    ];
+
+    let activeCategory = null;
+
+    function updateTopShareLink() {
+      const siteUrl = window.location.href;
+      const shareText = encodeURIComponent(`Check out KJ PHOTO STUDIO's Custom A4 Photo Frame Catalog: ${siteUrl}`);
+      document.getElementById("topShareBtn").href = `https://api.whatsapp.com/send?text=${shareText}`;
+    }
+
+    function openContactModal() {
+      document.getElementById("contactModal").classList.remove("hidden");
+    }
+
+    function closeContactModal() {
+      document.getElementById("contactModal").classList.add("hidden");
+    }
+
+    function closeContactOnBackdrop(event) {
+      if (event.target.id === "contactModal") {
+        closeContactModal();
+      }
+    }
+
+    function renderHome() {
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
+      categories.forEach(cat => {
+        const count = frames.filter(f => f.category === cat.id).length;
+        grid.innerHTML += `
+          <div class="cat-card" onclick="openCategory('${cat.id}')">
+            <div class="cat-thumb">
+              <img src="${cat.cover}" alt="${cat.title}" loading="lazy" />
+              <span class="cat-count">${count} Designs</span>
+            </div>
+            <div class="cat-body">
+              <h3>${cat.title}</h3>
+              <p>${cat.desc}</p>
+              <span class="cat-link">View Designs →</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openCategory(catId, pushState = true) {
+      activeCategory = catId;
+      const catObj = categories.find(c => c.id === catId);
+      document.getElementById("categoryHeading").textContent = catObj.title + " — A4 Templates";
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("categoryView").classList.remove("hidden");
+      if (pushState && window.history && window.history.pushState) {
+        window.history.pushState({ view: "category", catId }, "", "#category-" + catId);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderFrames();
+    }
+
+    function showHome(fromPopState = false) {
+      activeCategory = null;
+      document.getElementById("categoryView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      if (!fromPopState && window.history && window.history.pushState && window.location.hash) {
+        window.history.pushState({ view: "home" }, "", window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBackToHome(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      showHome(false);
+    }
+
+    window.addEventListener("popstate", function(event) {
+      if (event.state && event.state.view === "category" && event.state.catId) {
+        openCategory(event.state.catId, false);
+      } else {
+        showHome(true);
+      }
+    });
+
+    function renderFrames() {
+      const grid = document.getElementById("framesGrid");
+      grid.innerHTML = "";
+      const filtered = frames.filter(f => f.category === activeCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#64748b;">No frames in this category yet.</p>`;
+        return;
+      }
+
+      const siteUrl = window.location.href;
+
+      filtered.forEach(f => {
+        const shareMsg = encodeURIComponent(`Look at this A4 Photo Frame from KJ PHOTO STUDIO: ${f.title} (Code: ${f.code}) - ${siteUrl}`);
+        const shareUrl = `https://api.whatsapp.com/send?text=${shareMsg}`;
+
+        grid.innerHTML += `
+          <div class="frame-card">
+            <div class="frame-preview" onclick="openLightbox('${f.image}')" title="Click to zoom">
+              <img src="${f.image}" alt="${f.title}" loading="lazy" />
+            </div>
+            <div class="frame-info">
+              <span class="badge">Code: ${f.code}</span>
+              <div class="frame-title">${f.title}</div>
+              <div class="frame-sub">A4 Print Ready • Tap image to zoom</div>
+              <div class="card-actions">
+                <a class="share-btn" href="${shareUrl}" target="_blank">Share on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
+
+    updateTopShareLink();
     renderHome();
   </script>
 </body>
